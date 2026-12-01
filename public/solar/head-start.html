@@ -33,68 +33,140 @@ h1,h2,p{margin:0}h1{font:italic 900 clamp(3.9rem,6.6vw,7rem)/.89 Sprint,Impact,s
 .qform{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.qform label{font-size:.9rem;font-weight:700;display:grid;gap:7px}.qform input{height:52px;width:100%;min-width:0;border:1px solid #777a70;background:#fff;border-radius:0;padding:8px 12px;font:inherit;font-size:1rem;color:inherit}.qform input[aria-invalid=true]{border:2px solid #ba452a}.qform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.qnote{grid-column:1/-1;font-size:.85rem;color:#50534c;line-height:1.5}.qnote a{color:inherit}.qerr{grid-column:1/-1;color:#ba452a;font-weight:700;font-size:.92rem;min-height:1.2em;margin:0}
 .details{display:grid;grid-template-columns:1fr .94fr;gap:clamp(32px,7vw,110px);padding-block:75px}.details h2,.questions h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.04;letter-spacing:-.05em;margin-bottom:22px}.timeline{margin:0;display:grid;gap:0}.timeline div{padding:18px 0;border-top:1px solid #171a182b}.timeline dt{font-weight:750;margin-bottom:5px}.timeline dd{margin:0;line-height:1.55;color:#484c46}
 .calc{padding:clamp(22px,4vw,38px);background:white;border-top:4px solid #ba452a;align-self:start}.calc h2{font-size:clamp(1.8rem,3vw,2.55rem);margin-bottom:10px}.calc p{line-height:1.5;color:#484c46}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:22px}.inputs label{font-size:.9rem;font-weight:700;display:grid;gap:7px}.inputs input{height:48px;width:100%;min-width:0;border:1px solid #777a70;background:#fff;border-radius:0;padding:8px 11px;font:inherit;color:inherit}.result{display:grid;gap:3px;border-top:1px solid #171a182b;padding-top:16px}.result span{font-size:.9rem}.result output{font-size:clamp(2rem,5vw,3.15rem);font-weight:800;letter-spacing:-.05em;line-height:1.12;font-variant-numeric:tabular-nums}.result small{font-size:.88rem;color:#50534c}.calc .btn{margin-top:22px;width:100%}
-.questions{border-top:1px solid #171a182b;padding-block:45px 65px}.questions dl{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;margin:0}.questions dt{font-weight:750;margin-bottom:7px}.questions dd{margin:0;line-height:1.55;color:#484c46}.bottom{background:var(--ink);color:var(--white);padding-block:30px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot small{font-size:.88rem;color:var(--muted)}.foot small a{color:inherit}
+.questions{border-top:1px solid #171a182b;padding-block:45px 65px}.questions dl{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;margin:0}.questions dt{font-weight:750;margin-bottom:7px}.questions dd{margin:0;line-height:1.55;color:#484c46}.bottom{background:var(--ink);color:var(--white);padding-block:30px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot small{font-size:.88rem;color:var(--muted)}.foot small a{color:inherit}.navr{display:flex;align-items:center;gap:16px}.lang{white-space:nowrap;flex:none;min-height:40px;padding:6px 12px;border:1px solid #ffffff66;background:transparent;color:var(--white);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}.lang:hover{background:#ffffff1a}:lang(zh-Hans) h1{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;font-style:normal;font-weight:900;letter-spacing:.02em;line-height:1.08}:lang(zh-Hans) .kicker{letter-spacing:.2em}
 @media(max-width:850px){.wrap{width:calc(100% - 40px)}.intro{padding:42px 16px 44px 0}h1{font-size:clamp(3.25rem,8vw,5.2rem)}.details{gap:25px;padding-block:52px}.nav{min-height:68px}.quote .wrap{grid-template-columns:1fr;padding-block:36px}}
-@media(max-width:630px){.grid,.details,.questions dl{grid-template-columns:1fr}.hero .grid{width:100%}.intro{padding:39px 20px 33px}h1{font-size:clamp(3.15rem,12.8vw,5.4rem)}.visual{padding:0 20px 30px}.pitch{margin-top:20px}.actions{margin-top:23px}.brand{width:139px}.nav a{font-size:.83rem}.kicker{margin-bottom:14px}.details{gap:30px}.questions{padding-block:35px}.foot{align-items:flex-start}.qform{grid-template-columns:1fr}.qform .btn{width:100%}}
+@media(max-width:630px){.grid,.details,.questions dl{grid-template-columns:1fr}.hero .grid{width:100%}.intro{padding:39px 20px 33px}h1{font-size:clamp(3.15rem,12.8vw,5.4rem)}.visual{padding:0 20px 30px}.pitch{margin-top:20px}.actions{margin-top:23px}.brand{width:139px}.nav a{font-size:.83rem}.navr{gap:10px}.navest{display:none}.lang{min-height:36px;padding:4px 10px}.kicker{margin-bottom:14px}.details{gap:30px}.questions{padding-block:35px}.foot{align-items:flex-start}.qform{grid-template-columns:1fr}.qform .btn{width:100%}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap nav">
 <img class="brand" src="assets/head-start/logo.png" width="1332" height="175" alt="ETERNALGY">
-<a href="#estimate">Estimate your subsidy</a>
+<div class="navr"><a href="#estimate" class="navest" data-i18n="est">Estimate your subsidy</a><button type="button" class="lang" id="lang-btn" lang="zh-Hans" aria-label="切换到中文">中文</button></div>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="headline"><div class="wrap grid">
 <div class="intro">
-<p class="kicker">Solar installation offer</p>
-<h1 id="headline">Get a head start.<span>Save from day one.</span></h1>
-<p class="pitch">Get <strong>RM0.70 per solar panel per day</strong> in TNB electricity bill subsidy.</p>
-<p class="terms">From the day you pay your deposit until installation is complete, for up to 60 days.</p>
-<div class="actions"><a class="btn" href="#quote" data-goto-quote>Request a solar quote</a><a class="text-link" href="#estimate">Estimate your subsidy</a></div>
+<p class="kicker" data-i18n="kicker">Solar installation offer</p>
+<h1 id="headline" data-i18n-html="h1">Get a head start.<span>Save from day one.</span></h1>
+<p class="pitch" data-i18n-html="pitch">Get <strong>RM0.70 per solar panel per day</strong> in TNB electricity bill subsidy.</p>
+<p class="terms" data-i18n="terms">From the day you pay your deposit until installation is complete, for up to 60 days.</p>
+<div class="actions"><a class="btn" href="#quote" data-goto-quote data-i18n="cta">Request a solar quote</a><a class="text-link" href="#estimate" data-i18n="est">Estimate your subsidy</a></div>
 </div>
-<figure class="visual"><img src="assets/head-start/poster-1000.webp" width="1000" height="1414" alt="ETERNALGY campaign poster. Get a head start. Save from day one. Spectators are just watching, other solar buyers are still waiting, and the ETERNALGY customer is already sprinting. TNB electricity bill subsidy of RM0.70 per solar panel per day, from deposit until installation is complete, up to 60 days." fetchpriority="high"></figure>
+<figure class="visual"><img id="poster" src="assets/head-start/poster-1000.webp" width="1000" height="1414" alt="ETERNALGY campaign poster. Get a head start. Save from day one. Spectators are just watching, other solar buyers are still waiting, and the ETERNALGY customer is already sprinting. TNB electricity bill subsidy of RM0.70 per solar panel per day, from deposit until installation is complete, up to 60 days." fetchpriority="high"></figure>
 </div></section>
 
 <section class="quote" id="quote" aria-labelledby="quote-title"><div class="wrap">
 <div>
-<h2 id="quote-title">Request a solar quote</h2>
-<p>Leave your name and phone number. The ETERNALGY team will contact you by WhatsApp or call.</p>
+<h2 id="quote-title" data-i18n="cta">Request a solar quote</h2>
+<p data-i18n="qintro">Leave your name and phone number. The ETERNALGY team will contact you by WhatsApp or call.</p>
 </div>
 <form class="qform" id="quote-form" novalidate>
-<label for="q-name">Name<input id="q-name" name="name" type="text" autocomplete="name" maxlength="200" required></label>
-<label for="q-phone">Phone (WhatsApp)<input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="012-345 6789" required></label>
+<label for="q-name"><span data-i18n="name">Name</span><input id="q-name" name="name" type="text" autocomplete="name" maxlength="200" required></label>
+<label for="q-phone"><span data-i18n="phone">Phone (WhatsApp)</span><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="012-345 6789" required></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn" type="submit" id="q-submit">Request a solar quote</button>
+<button class="btn" type="submit" id="q-submit" data-i18n="cta">Request a solar quote</button>
 <p class="qerr" id="q-err" role="alert"></p>
-<p class="qnote">By submitting, you agree ETERNALGY may contact you by WhatsApp, call or SMS about your enquiry, per the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</p>
+<p class="qnote" data-i18n-html="qnote">By submitting, you agree ETERNALGY may contact you by WhatsApp, call or SMS about your enquiry, per the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</p>
 </form>
 </div></section>
 
 <div class="wrap details">
-<section aria-labelledby="how"><h2 id="how">How the subsidy works</h2>
+<section aria-labelledby="how"><h2 id="how" data-i18n="how">How the subsidy works</h2>
 <dl class="timeline">
-<div><dt>Starts on deposit day</dt><dd>Your subsidy starts the day you pay your solar installation deposit to ETERNALGY.</dd></div>
-<div><dt>Calculated per panel, per day</dt><dd>Multiply the number of panels by RM0.70 and the number of subsidy days.</dd></div>
-<div><dt>Ends at installation or 60 days</dt><dd>The subsidy runs until installation is complete, up to a maximum of 60 days.</dd></div>
+<div><dt data-i18n="t1">Starts on deposit day</dt><dd data-i18n="d1">Your subsidy starts the day you pay your solar installation deposit to ETERNALGY.</dd></div>
+<div><dt data-i18n="t2">Calculated per panel, per day</dt><dd data-i18n="d2">Multiply the number of panels by RM0.70 and the number of subsidy days.</dd></div>
+<div><dt data-i18n="t3">Ends at installation or 60 days</dt><dd data-i18n="d3">The subsidy runs until installation is complete, up to a maximum of 60 days.</dd></div>
 </dl></section>
 <section class="calc" id="estimate" aria-labelledby="estimate-title">
-<h2 id="estimate-title">Estimate your subsidy</h2>
-<p>Enter a panel count and an estimated installation timeframe.</p>
+<h2 id="estimate-title" data-i18n="est">Estimate your subsidy</h2>
+<p data-i18n="cintro">Enter a panel count and an estimated installation timeframe.</p>
 <div class="inputs">
-<label for="panels">Solar panels<input id="panels" type="number" inputmode="numeric" min="1" max="100000" step="1" value="12"></label>
-<label for="days">Days from deposit<input id="days" type="number" inputmode="numeric" min="1" max="3650" step="1" value="30"></label>
+<label for="panels"><span data-i18n="panels">Solar panels</span><input id="panels" type="number" inputmode="numeric" min="1" max="100000" step="1" value="12"></label>
+<label for="days"><span data-i18n="days">Days from deposit</span><input id="days" type="number" inputmode="numeric" min="1" max="3650" step="1" value="30"></label>
 </div>
-<div class="result" aria-live="polite"><span>Estimated subsidy</span><output id="total" for="panels days">RM252.00</output><small id="basis">12 panels × RM0.70 × 30 days</small></div>
-<a class="btn" href="#quote" data-goto-quote>Request a solar quote</a>
+<div class="result" aria-live="polite"><span data-i18n="estd">Estimated subsidy</span><output id="total" for="panels days">RM252.00</output><small id="basis">12 panels × RM0.70 × 30 days</small></div>
+<a class="btn" href="#quote" data-goto-quote data-i18n="cta">Request a solar quote</a>
 </section>
 </div>
-<section class="wrap questions" aria-labelledby="questions"><h2 id="questions">Questions about the offer</h2>
+<section class="wrap questions" aria-labelledby="questions"><h2 id="questions" data-i18n="faq">Questions about the offer</h2>
 <dl>
-<div><dt>What if installation takes more than 60 days?</dt><dd>The subsidy is calculated for a maximum of 60 days.</dd></div>
-<div><dt>What if I don’t know how many panels I need?</dt><dd>Request a solar quote and ask the ETERNALGY team about the panel count for your property.</dd></div>
+<div><dt data-i18n="q1">What if installation takes more than 60 days?</dt><dd data-i18n="a1">The subsidy is calculated for a maximum of 60 days.</dd></div>
+<div><dt data-i18n="q2">What if I don’t know how many panels I need?</dt><dd data-i18n="a2">Request a solar quote and ask the ETERNALGY team about the panel count for your property.</dd></div>
 </dl></section>
 </main>
-<footer class="bottom"><div class="wrap foot"><small>Eternalgy Sdn Bhd · 202301029164 (1523087-A) · <a href="privacy.html">Privacy Notice</a></small><a class="btn" href="#quote" data-goto-quote>Request a solar quote</a></div></footer>
+<footer class="bottom"><div class="wrap foot"><small>Eternalgy Sdn Bhd · 202301029164 (1523087-A) · <a href="privacy.html" data-i18n="privacy">Privacy Notice</a></small><a class="btn" href="#quote" data-goto-quote data-i18n="cta">Request a solar quote</a></div></footer>
+<script>
+/* English / 中文: ?lang=zh or ?lang=en, else the visitor's last choice, else the browser language. English is in the HTML. */
+(function () {
+  var ZH = {
+    title: '赢在起跑线，省在第一秒 | ETERNALGY',
+    desc: '自支付订金当天起，至安装完成当天为止，每片太阳能板每天可获 RM0.70 TNB 电费补贴，最长 60 天。',
+    alt: 'ETERNALGY 宣传海报：赢在起跑线，省在第一秒。还没买太阳能，只有看的份；向其他商家购买太阳能，只能干等；ETERNALGY 客户已经起跑。TNB 电费补贴 RM0.70，每片太阳能板每天，自支付订金当天起，至安装完成当天为止，最长 60 天。',
+    est: '估算您的补贴', kicker: '太阳能安装优惠',
+    h1: '赢在起跑线<span>省在第一秒</span>',
+    pitch: '获得<strong>每片太阳能板每天 RM0.70</strong> 的 TNB 电费补贴。',
+    terms: '自支付订金当天起，至安装完成当天为止，最长 60 天。',
+    cta: '索取太阳能报价',
+    qintro: '留下您的姓名和电话号码，ETERNALGY 团队会通过 WhatsApp 或电话联系您。',
+    name: '姓名', phone: '电话（WhatsApp）',
+    qnote: '提交即表示您同意 ETERNALGY 通过 WhatsApp、电话或短信就您的询问与您联系，详见<a href="privacy.html" target="_blank" rel="noopener">隐私声明</a>。',
+    how: '补贴如何计算',
+    t1: '支付订金当天开始', d1: '您向 ETERNALGY 支付太阳能安装订金当天，补贴即开始计算。',
+    t2: '按每片板、每天计算', d2: '太阳能板数量 × RM0.70 × 补贴天数。',
+    t3: '安装完成或满 60 天结束', d3: '补贴计算至安装完成当天为止，最长 60 天。',
+    cintro: '输入太阳能板数量和预计安装所需天数。',
+    panels: '太阳能板数量', days: '自支付订金起的天数', estd: '预计补贴',
+    faq: '关于此优惠的常见问题',
+    q1: '如果安装超过 60 天怎么办？', a1: '补贴最多按 60 天计算。',
+    q2: '不知道需要多少片太阳能板？', a2: '索取太阳能报价，向 ETERNALGY 团队了解适合您房子的太阳能板数量。',
+    privacy: '隐私声明'
+  };
+  var EN = {};
+  var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html]');
+  nodes.forEach(function (n) {
+    var k = n.getAttribute('data-i18n'), h = n.getAttribute('data-i18n-html');
+    if (k && !(k in EN)) EN[k] = { t: n.textContent };
+    if (h && !(h in EN)) EN[h] = { h: n.innerHTML };
+  });
+  var poster = document.getElementById('poster');
+  var meta = document.querySelector('meta[name="description"]');
+  var EN_META = { title: document.title, desc: meta ? meta.content : '', alt: poster ? poster.alt : '' };
+  var btn = document.getElementById('lang-btn');
+
+  function apply(lang) {
+    var zh = lang === 'zh';
+    window.EG_LANG = zh ? 'zh' : 'en';
+    document.documentElement.lang = zh ? 'zh-Hans' : 'en-MY';
+    nodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n'), h = n.getAttribute('data-i18n-html');
+      if (k) n.textContent = zh && ZH[k] ? ZH[k] : (EN[k] ? EN[k].t : n.textContent);
+      if (h) n.innerHTML = zh && ZH[h] ? ZH[h] : (EN[h] ? EN[h].h : n.innerHTML);
+    });
+    document.title = zh ? ZH.title : EN_META.title;
+    if (meta) meta.content = zh ? ZH.desc : EN_META.desc;
+    if (poster) { poster.src = zh ? 'assets/head-start/poster-zh-1000.webp' : 'assets/head-start/poster-1000.webp'; poster.alt = zh ? ZH.alt : EN_META.alt; }
+    if (btn) {
+      btn.textContent = zh ? 'EN' : '中文';
+      btn.lang = zh ? 'en' : 'zh-Hans';
+      btn.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
+    }
+    try { document.dispatchEvent(new CustomEvent('eg-lang', { detail: window.EG_LANG })); } catch (e) { /* old browser */ }
+  }
+
+  var pick = '';
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q) pick = /^zh|^cn/i.test(q) ? 'zh' : 'en'; } catch (e) { /* ignore */ }
+  if (!pick) { try { pick = localStorage.getItem('eg_hs_lang') || ''; } catch (e) { /* ignore */ } }
+  if (!pick) pick = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  apply(pick);
+
+  if (btn) btn.addEventListener('click', function () {
+    var next = window.EG_LANG === 'zh' ? 'en' : 'zh';
+    apply(next);
+    try { localStorage.setItem('eg_hs_lang', next); } catch (e) { /* ignore */ }
+    try { if (window.gtag) window.gtag('event', 'language_switch', { language: next }); } catch (e) { /* ignore */ }
+  });
+})();
+</script>
 <script>
 /* Subsidy estimate */
 (function () {
@@ -107,17 +179,20 @@ h1,h2,p{margin:0}h1{font:italic 900 clamp(3.9rem,6.6vw,7rem)/.89 Sprint,Impact,s
   function updateEstimate() {
     if (!panels.value || !days.value || !panels.validity.valid || !days.validity.valid) {
       total.value = '—';
-      basis.textContent = 'Enter valid whole numbers for panels and days.';
+      basis.textContent = window.EG_LANG === 'zh' ? '请输入有效的整数。' : 'Enter valid whole numbers for panels and days.';
       return;
     }
     const count = panels.valueAsNumber;
     const enteredDays = days.valueAsNumber;
     const eligibleDays = Math.min(60, enteredDays);
     total.value = 'RM' + amount.format(count * eligibleDays * 70 / 100);
-    basis.textContent = count + ' ' + (count === 1 ? 'panel' : 'panels') + ' × RM0.70 × ' + eligibleDays + ' ' + (eligibleDays === 1 ? 'day' : 'days') + (enteredDays > 60 ? ' (60-day cap applied)' : '');
+    basis.textContent = window.EG_LANG === 'zh'
+      ? count + ' 片板 × RM0.70 × ' + eligibleDays + ' 天' + (enteredDays > 60 ? '（已按 60 天上限计算）' : '')
+      : count + ' ' + (count === 1 ? 'panel' : 'panels') + ' × RM0.70 × ' + eligibleDays + ' ' + (eligibleDays === 1 ? 'day' : 'days') + (enteredDays > 60 ? ' (60-day cap applied)' : '');
   }
   panels.addEventListener('input', updateEstimate);
   days.addEventListener('input', updateEstimate);
+  document.addEventListener('eg-lang', updateEstimate);
   updateEstimate();
 })();
 
@@ -180,7 +255,8 @@ h1,h2,p{margin:0}h1{font:italic 900 clamp(3.9rem,6.6vw,7rem)/.89 Sprint,Impact,s
     if (badName) nameEl.setAttribute('aria-invalid', 'true'); else nameEl.removeAttribute('aria-invalid');
     if (badPhone) phoneEl.setAttribute('aria-invalid', 'true'); else phoneEl.removeAttribute('aria-invalid');
     if (badName || badPhone) {
-      err.textContent = badName ? 'Please enter your name.' : 'Please enter a valid phone number.';
+      var zhMsg = window.EG_LANG === 'zh';
+      err.textContent = badName ? (zhMsg ? '请输入您的姓名。' : 'Please enter your name.') : (zhMsg ? '请输入有效的电话号码。' : 'Please enter a valid phone number.');
       (badName ? nameEl : phoneEl).focus();
       return;
     }
@@ -197,12 +273,15 @@ h1,h2,p{margin:0}h1{font:italic 900 clamp(3.9rem,6.6vw,7rem)/.89 Sprint,Impact,s
       consent_pdpa: 'yes',
       offer: 'RM0.70 per panel per day subsidy (head start)',
       page: location.origin + location.pathname,
+      page_lang: window.EG_LANG || 'en',
       language: navigator.language || '',
       viewport: window.innerWidth + 'x' + window.innerHeight,
       user_agent: navigator.userAgent
     }, attr);
 
-    var waText = 'Hi ETERNALGY, I’m ' + name + '. I’d like a solar quote (RM0.70 per panel per day subsidy offer).';
+    var waText = window.EG_LANG === 'zh'
+      ? '您好 ETERNALGY，我是' + name + '。我想索取太阳能报价（每片板每天 RM0.70 电费补贴优惠）。'
+      : 'Hi ETERNALGY, I’m ' + name + '. I’d like a solar quote (RM0.70 per panel per day subsidy offer).';
     var waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waText);
 
     var finished = false;
@@ -220,7 +299,7 @@ h1,h2,p{margin:0}h1{font:italic 900 clamp(3.9rem,6.6vw,7rem)/.89 Sprint,Impact,s
       } else go();
     }
 
-    btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+    btn.disabled = true; btn.textContent = window.EG_LANG === 'zh' ? '提交中…' : 'Sending…'; err.textContent = '';
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     try {
