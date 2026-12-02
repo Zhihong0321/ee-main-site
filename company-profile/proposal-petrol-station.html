@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+<meta charset="UTF-8">
+<title>Eternalgy Solar Proposal for Petrol Station Owners</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=block" rel="stylesheet">
+<style>
+/* Eternalgy corporate profile 2026, A4 print. Design language of eternalgy.me (home-b2b.css). */
+@page{size:210mm 297mm;margin:0}
+:root{
+  --bg:#ffffff; --surface:#f2f3f4; --ink:#0f1921; --muted:#5b646c;
+  --field:#07090b; --field-ink:#f4f5f6; --field-muted:#9aa3ab;
+  --m:16mm;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#c9cdd1}
+body{font-family:'General Sans',system-ui,sans-serif;color:var(--ink);font-size:9pt;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--bg);margin:8mm auto;padding:var(--m) var(--m) 22mm;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+@media print{html,body{background:none}.page{margin:0}}
+.field{background:var(--field);color:var(--field-ink)}
+.tone{background:var(--surface)}
+
+.folio{position:absolute;left:var(--m);right:var(--m);bottom:10mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--muted)}
+.field .folio{color:var(--field-muted)}
+
+/* type */
+.display{font-size:44pt;font-weight:500;letter-spacing:-0.045em;line-height:.95}
+.head{font-size:30pt;font-weight:500;letter-spacing:-0.035em;line-height:1}
+.soft{color:var(--muted)}
+.field .soft{color:var(--field-muted)}
+.lead{font-size:13pt;line-height:1.35;letter-spacing:-0.005em}
+.sub{font-size:11pt;font-weight:500;letter-spacing:-0.01em;line-height:1.25}
+.muted{color:var(--muted)}
+.small{font-size:7.5pt;line-height:1.4;color:var(--muted)}
+.field .small{color:var(--field-muted)}
+b,strong{font-weight:600}
+
+/* tables: alternating tone rows, no lines */
+.t{width:100%;border-collapse:collapse;font-size:8.5pt;line-height:1.35}
+.t th{text-align:left;font-weight:500;color:var(--muted);padding:0 3mm 2mm;vertical-align:bottom;font-size:7.5pt}
+.t td{padding:2.4mm 3mm;vertical-align:top}
+.t tbody tr:nth-child(odd) td{background:var(--surface)}
+.tone .t tbody tr:nth-child(odd) td{background:var(--bg)}
+.t td.k{color:var(--muted);width:30%}
+.t td.v{font-weight:500}
+.t .r{text-align:right;white-space:nowrap}
+
+/* photos */
+.ph{overflow:hidden;background:var(--surface)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.mono img{filter:grayscale(1) contrast(1.05)}
+
+/* ---------- 1 cover ---------- */
+.cover{padding:0}
+.cover .bg{position:absolute;inset:0 0 auto 0;width:210mm;height:140mm;object-fit:cover}
+.cover .logo{position:absolute;top:14mm;left:var(--m);height:9mm;width:auto}
+.cover .in{position:absolute;left:var(--m);right:var(--m);top:150mm}
+.cover h1{font-size:58pt;font-weight:500;letter-spacing:-0.05em;line-height:.92}
+.cover .side{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin-top:22mm}
+.cover .side p{font-size:13pt;line-height:1.35}
+.cover .side .soft{color:var(--field-muted)}
+.cover .foot{position:absolute;left:var(--m);right:var(--m);bottom:12mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--field-muted)}
+
+/* ---------- 2 who we are ---------- */
+.who{display:flex;flex-direction:column}
+.who .display{margin-bottom:14mm}
+.who .t{margin-top:auto;font-size:9pt}
+.who .t td{padding:2.9mm 3mm}
+.who .cols{display:grid;grid-template-columns:7fr 5fr;gap:10mm;margin-bottom:14mm}
+.who .vision{font-size:9pt;color:var(--muted)}
+.who .vision b{display:block;color:var(--ink);font-weight:600;margin-bottom:1.5mm}
+.who .vm{display:grid;gap:5mm}
+.who .t td.k{width:28%}
+
+/* ---------- 3 numbers ---------- */
+.nums .display{margin-bottom:13mm}
+.figs{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr 1fr;gap:5mm;margin-bottom:13mm}
+.figs .w{display:block;font-size:40pt;font-weight:500;letter-spacing:-0.05em;line-height:.9;margin-bottom:3mm}
+.figs p{font-size:8.3pt;line-height:1.3;color:#c9cfd4}
+.figs b{display:block;font-weight:600;color:#fff}
+.tl{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.35}
+.tl td{padding:2.1mm 3mm;vertical-align:top}
+.tl tbody tr:not(.gap):nth-child(odd) td{background:#11161a}
+.tl td.y{width:20mm;font-size:13pt;font-weight:500;letter-spacing:-0.02em;line-height:1.1;background:none!important}
+.tl td.m{width:24mm;color:var(--field-muted)}
+.tl tr.gap td{height:2.5mm;padding:0;background:none}
+.nums .note{position:absolute;left:var(--m);right:var(--m);bottom:18mm;max-width:120mm}
+
+/* ---------- 4 capabilities ---------- */
+.caps{padding:0}
+.caps .ph{height:84mm}
+.caps .ph img{object-position:50% 70%}
+.caps .in{padding:13mm var(--m) 0}
+.caps .head{margin-bottom:11mm}
+.caps .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}
+.caps h3{font-size:11.5pt;font-weight:600;margin-bottom:4mm}
+.caps li{font-size:9.6pt;line-height:1.35;padding:2.4mm 0}
+.caps li b{display:block;font-weight:500}
+.caps li span{color:var(--muted)}
+.caps .ev{margin-top:9mm;background:var(--ink);color:#fff;padding:5mm 6mm;display:grid;grid-template-columns:44mm 1fr;column-gap:8mm}
+.caps .ev h3{font-size:11.5pt;font-weight:500;margin:0}
+.caps .ev p{font-size:8.8pt;color:#d4d9dd}
+.caps .ev .for{grid-column:2;margin-top:1.5mm;color:#aeb6bd}
+
+/* ---------- 5 schemes ---------- */
+.schemes .head{margin-bottom:4mm}
+.schemes .intro{max-width:120mm;margin-bottom:9mm}
+.schemes .sub{margin:0 0 3mm}
+.schemes .t{margin-bottom:9mm;font-size:8pt}
+.schemes .t td.k{width:24%}
+.schemes .t td{width:38%}
+.incent{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-bottom:5mm}
+.incent > div{background:var(--field);color:var(--field-ink);padding:5mm;min-height:36mm;display:flex;flex-direction:column;justify-content:space-between}
+.incent .w{font-size:28pt;font-weight:500;letter-spacing:-0.04em;line-height:1}
+.incent p{font-size:8pt;line-height:1.35;color:#d4d9dd}
+
+/* ---------- 6 delivery ---------- */
+.deliver .head{margin-bottom:9mm}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm 5mm;margin-bottom:9mm}
+.step .ph{height:34mm;margin-bottom:3mm}
+.step h3{font-size:9.5pt;font-weight:600;margin-bottom:1mm}
+.step p{font-size:8.3pt;line-height:1.38}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.blocks > div{background:var(--surface);padding:6mm}
+.blocks > div:last-child{background:var(--ink);color:#fff}
+.blocks h3{font-size:11pt;font-weight:500;letter-spacing:-0.01em;margin-bottom:2.5mm}
+.blocks p{font-size:8.5pt}
+
+/* ---------- 7 credentials ---------- */
+.creds .head{margin-bottom:8mm}
+.marks{display:flex;gap:9mm;align-items:center;margin-bottom:9mm}
+.marks img{height:13mm;width:auto}
+.creds .t td:nth-child(1){width:40%;font-weight:500}
+.creds .t td:nth-child(2){width:22%;color:var(--muted)}
+.creds .sub{margin:10mm 0 3mm}
+.creds .t2 td:nth-child(1){width:60%;font-weight:400}
+.creds .t2 td:nth-child(2){width:40%;color:var(--muted)}
+
+/* ---------- 8 recognition ---------- */
+.recog{padding-top:0}
+.recog .ph{height:118mm;margin:0 calc(-1 * var(--m))}
+.recog .ph img{object-position:50% 30%}
+.recog .cap{font-size:7.5pt;color:var(--muted);margin:2.5mm 0 9mm}
+.recog .head{margin-bottom:8mm}
+.recog .t td:nth-child(1){width:62%}
+.recog .t td:nth-child(1) b{font-weight:500}
+.recog .t td:nth-child(2){color:var(--muted)}
+.plogos{display:flex;gap:10mm;align-items:center;margin-top:9mm}
+.plogos img{height:8mm;width:auto}
+.plogos img.gb{height:15mm}
+
+/* ---------- 9 ceo ---------- */
+.ceo{padding:0}
+.ceo .cut{position:absolute;right:-34mm;bottom:0;height:180mm;width:auto}
+.ceo .in{position:relative;padding:var(--m);width:112mm}
+.ceo ul{width:76mm}
+.ceo .role{font-size:11pt;color:var(--muted);margin:3mm 0 12mm}
+.ceo blockquote{margin:0 0 11mm;font-size:14pt;line-height:1.3;letter-spacing:-0.01em;font-weight:500}
+.ceo ul{display:grid;gap:4mm}
+.ceo li{font-size:9pt}
+.ceo li b{display:block;font-weight:600;margin-bottom:.5mm}
+
+/* ---------- 10 people ---------- */
+.people .head{margin-bottom:10mm}
+.lead-row{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:5mm}
+.lead-row > div{background:var(--ink);color:#fff;padding:6mm;min-height:30mm;display:flex;flex-direction:column;justify-content:space-between}
+.lead-row > div:last-child{background:var(--surface);color:var(--ink)}
+.lead-row h3{font-size:15pt;font-weight:500;letter-spacing:-0.02em;line-height:1.1}
+.lead-row p{font-size:8.5pt;color:#aeb6bd}
+.lead-row > div:last-child p{color:var(--muted)}
+.eng{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.eng .ph{height:52mm;margin-bottom:4mm}
+.eng .ph img{object-position:50% 25%}
+.eng h3{font-size:12pt;font-weight:500;letter-spacing:-0.01em}
+.eng .role{color:var(--muted);margin:.5mm 0 3mm}
+.eng p{font-size:8.5pt}
+.eng ul{margin-top:3mm}
+.eng li{font-size:8pt;padding:1.3mm 2.5mm}
+.eng li:nth-child(odd){background:var(--surface)}
+.people .closing{margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+
+/* ---------- 11 track record ---------- */
+.track{padding:0}
+.track .ph{height:150mm;position:relative}
+.track .ph img{object-position:50% 60%}
+.track .ph .shade{position:absolute;inset:auto 0 0 0;height:56mm;background:rgba(5,7,9,.45)}
+.track .ph .head{position:absolute;left:var(--m);bottom:10mm;color:#fff;font-size:34pt}
+.track .in{padding:10mm var(--m) 0}
+.track .in > p{max-width:130mm;margin-bottom:7mm}
+.track .t td:nth-child(1){font-weight:500;width:36%}
+.track .t td:nth-child(2),.track .t td:nth-child(3){color:var(--muted)}
+
+/* ---------- 12–13 projects ---------- */
+.proj .head{margin-bottom:9mm}
+.prow{display:grid;grid-template-columns:92mm 1fr;gap:7mm;margin-bottom:7mm}
+.prow .ph{height:66mm}
+.prow h3{font-size:13pt;font-weight:500;letter-spacing:-0.015em;line-height:1.15;margin-bottom:1.5mm}
+.prow .k{font-size:8pt;color:var(--muted);margin-bottom:4mm}
+.prow .fig{font-size:22pt;font-weight:500;letter-spacing:-0.04em;line-height:1;margin-bottom:1mm}
+.prow .figc{font-size:8pt;color:var(--muted);margin-bottom:4mm}
+.prow p{font-size:9.4pt}
+
+/* ---------- 14 technology ---------- */
+.tech .head{margin-bottom:8mm}
+.tech .sub{margin-bottom:2mm}
+.tech .intro{font-size:8.5pt;color:var(--muted);margin-bottom:4mm}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-bottom:8mm}
+.specs > div{background:var(--surface);padding:3.5mm 4mm}
+.specs .w{font-size:15pt;font-weight:500;letter-spacing:-0.03em;line-height:1.05}
+.specs p{font-size:7.5pt;color:var(--muted);margin-top:1mm}
+.specs.dark > div{background:var(--ink);color:#fff}
+.specs.dark p{color:#aeb6bd}
+.tech .split{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.tech .split .ph{height:38mm;margin-bottom:3mm}
+.tech .split ul li{font-size:8.3pt;padding:1.2mm 0}
+
+/* ---------- 15 warranty ---------- */
+.warranty .head{margin-bottom:9mm}
+.wt td{padding:2.8mm 3mm}
+.wt td:nth-child(1){width:44%}
+.wt td:nth-child(2){width:40%}
+.wt .bar{height:2.2mm;background:var(--ink)}
+.wt td:nth-child(3){text-align:right;font-weight:500;white-space:nowrap}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:8mm 0 7mm}
+.svc > div{background:var(--surface);padding:4mm;min-height:30mm}
+.svc .w{font-size:17pt;font-weight:500;letter-spacing:-0.03em;line-height:1;margin-bottom:2mm}
+.svc p{font-size:8pt}
+.claim{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.claim > div{background:var(--ink);color:#fff;padding:4mm}
+.claim h3{font-size:9.5pt;font-weight:600;margin-bottom:1mm}
+.claim p{font-size:8pt;color:#c4cbd1}
+
+/* ---------- 16 back cover ---------- */
+.back .display{font-size:50pt;margin-bottom:9mm}
+.back .lead{max-width:120mm;color:#dfe3e6;margin-bottom:10mm}
+.contact{display:grid;grid-template-columns:1fr auto;gap:10mm;align-items:end;margin-bottom:11mm}
+.contact p{font-size:17pt;font-weight:500;letter-spacing:-0.02em;line-height:1.3}
+.contact .webs{font-size:10pt;font-weight:400;color:var(--field-muted);margin-top:2mm}
+.qr{background:#fff;padding:3mm;width:30mm}
+.qr img{width:100%}
+.qr + p{font-size:7pt;color:var(--field-muted);margin-top:1.5mm}
+.where{display:grid;grid-template-columns:1fr 62mm;gap:10mm;align-items:start}
+.offices{display:grid;gap:4.5mm}
+.offices p{font-size:8.3pt;line-height:1.4;color:#c9cfd4;max-width:80mm}
+.map{position:relative;width:62mm}
+.map img{width:100%}
+.pin{position:absolute;font-size:7.5pt;line-height:1;color:#fff;white-space:nowrap;transform:translateY(-50%)}
+.pin::before{content:"";position:absolute;top:50%;width:2.2mm;height:2.2mm;margin-top:-1.1mm;border-radius:50%;background:#fff}
+.pin.l{transform:translate(-100%,-50%);padding-right:3.6mm}
+.pin.l::before{right:-1.1mm}
+.pin.r{padding-left:3.6mm}
+.pin.r::before{left:-1.1mm}
+.pin.hq{font-weight:600}
+.offices b{display:block;color:#fff;font-weight:600;margin-bottom:1mm}
+.back .logo{position:absolute;left:var(--m);bottom:18mm;height:7mm;width:auto}
+
+/* ---------- solar simulator (pages 5-8) ---------- */
+.sim .t{font-size:8.3pt}
+.sim .t th{padding:0 2.6mm 1.8mm;font-size:7.3pt}
+.sim .t td{padding:2mm 2.6mm}
+.sim .t tr.tot td{font-weight:600;background:none}
+.sim .t tr.cr td{color:#1d6b3a}
+.sim .lead{font-size:12.5pt}
+.sim .sub{font-size:10.5pt}
+/* phone screens */
+.s-screen{background:var(--surface);padding:3mm}
+.s-screen img{width:100%}
+.s-cap{font-size:7pt;color:var(--muted);margin-top:1.5mm}
+
+/* ---------- 1 overview ---------- */
+.s-p1 .s-in{position:absolute;left:var(--m);right:var(--m);top:var(--m);bottom:22mm;display:flex;flex-direction:column}
+.s-p1 .s-gap{margin-top:auto}
+.s-engine{display:grid;grid-template-columns:1fr 56mm;gap:10mm;align-items:start}
+.s-engine .sub{color:#fff;margin-bottom:3mm}
+.s-engine li{font-size:8.6pt;line-height:1.4;color:#c9cfd4;padding:1.8mm 3mm}
+.s-engine li:nth-child(odd){background:#141a1f}
+.s-engine figure{background:#fff;padding:2.5mm}
+.s-engine figcaption{font-size:7pt;color:var(--muted);margin-top:1.5mm}
+.s-p1 .display{font-size:46pt;margin-bottom:8mm}
+.s-p1 .lead{color:#dfe3e6;max-width:150mm;margin-bottom:11mm}
+.s-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-bottom:12mm}
+.s-flow div{background:#141a1f;padding:4mm 3.5mm;min-height:31mm;display:flex;flex-direction:column;justify-content:space-between}
+.s-flow h3{font-size:9.5pt;font-weight:500;line-height:1.15}
+.s-flow p{font-size:7.4pt;line-height:1.35;color:#c4cbd1}
+.s-flow div:last-child{background:#fff;color:var(--ink)}
+.s-flow div:last-child p{color:var(--muted)}
+.s-gap{display:grid;grid-template-columns:62mm 1fr;gap:8mm;align-items:start}
+.s-gap .sub{color:#fff;margin-bottom:2mm}
+.s-gap p.s-x{font-size:8.5pt;color:#c4cbd1}
+.s-gt{width:100%;border-collapse:collapse;font-size:8.3pt}
+.s-gt th{text-align:right;font-weight:500;color:var(--field-muted);font-size:7.3pt;padding:0 2.6mm 1.8mm}
+.s-gt th:first-child{text-align:left}
+.s-gt td{padding:2mm 2.6mm}
+.s-gt td:not(:first-child){text-align:right;white-space:nowrap}
+.s-gt tbody tr:nth-child(odd) td{background:#141a1f}
+.s-gt tr.s-hl td{color:#fff;font-weight:600}
+
+/* ---------- 2 homes ---------- */
+.s-p2 .head,.s-p3 .head{margin-bottom:4mm}
+.s-p2 .intro,.s-p3 .intro{max-width:120mm;margin-bottom:8mm;color:var(--muted)}
+.s-cols{display:grid;grid-template-columns:1fr 62mm;gap:8mm;align-items:start}
+.s-step{margin-bottom:6mm}
+.s-step .sub{margin-bottom:1.2mm}
+.s-step p{font-size:8.5pt}
+.s-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin:2.5mm 0 0}
+.s-figs div{background:var(--surface);padding:3mm 3.5mm}
+.s-figs b{display:block;font-size:13pt;font-weight:500;letter-spacing:-0.03em;line-height:1.1}
+.s-figs span{font-size:7.2pt;color:var(--muted)}
+.s-save{background:var(--field);color:var(--field-ink);padding:5mm 6mm;display:flex;justify-content:space-between;align-items:end;margin:5mm 0}
+.s-save .w{font-size:30pt;font-weight:500;letter-spacing:-0.045em;line-height:.95}
+.s-save p{font-size:7.5pt;color:var(--field-muted)}
+.s-save .s-ba{text-align:right;font-size:10.5pt;white-space:nowrap}
+.s-side .s-screen + .s-screen{margin-top:3mm}
+
+/* ---------- 3 business ---------- */
+.s-curve{display:flex;gap:1.4mm;margin:3mm 0 1.5mm}
+.s-curve div{flex:1;display:flex;flex-direction:column;align-items:center}
+.s-curve b{display:flex;align-items:flex-end;width:100%;height:20mm}
+.s-curve i{display:block;width:100%;background:var(--ink)}
+.s-curve span{font-size:6.5pt;color:var(--muted);margin-top:1mm}
+.s-curve em{font-style:normal;font-size:6.5pt;color:var(--muted);margin-bottom:.8mm}
+.s-cmp2{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:2.5mm}
+.s-cmp2 div{background:var(--surface);padding:3.5mm 4mm}
+.s-cmp2 div:first-child{background:var(--ink);color:#fff}
+.s-cmp2 b{display:block;font-size:15pt;font-weight:500;letter-spacing:-0.035em;line-height:1.05;margin:1mm 0}
+.s-cmp2 span{font-size:7.4pt}
+.s-cmp2 div:first-child span{color:#c4cbd1}
+.s-cmp2 div:last-child span{color:var(--muted)}
+
+/* ---------- 4 why ---------- */
+.s-p4 .head{margin-bottom:8mm}
+.s-points{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-bottom:9mm}
+.s-points div{background:var(--surface);padding:4.5mm;min-height:40mm}
+.s-points div:last-child{background:var(--ink);color:#fff}
+.s-points h3{font-size:9.8pt;font-weight:500;line-height:1.2;margin-bottom:2mm}
+.s-points p{font-size:8pt;line-height:1.38}
+.s-points div:not(:last-child) p{color:#3a434b}
+.s-p4 .t td:first-child{color:var(--muted);width:24%}
+.s-p4 .t td:last-child{font-weight:500}
+.s-limits{display:grid;grid-template-columns:50mm 1fr;gap:8mm;margin-top:8mm}
+.s-limits p{font-size:9pt}
+</style>
+</head>
+<body>
+<style>
+/* ---------- proposal: petrol station ---------- */
+.fit .display{margin-bottom:9mm}
+.fit .lead{max-width:150mm;color:#dfe3e6;margin-bottom:16mm}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.pts > div{background:#11161a;padding:8mm 7mm;min-height:84mm;display:flex;flex-direction:column;justify-content:space-between}
+.pts > div:last-child{background:#fff;color:var(--ink)}
+.pts h3{font-size:18pt;font-weight:500;letter-spacing:-0.02em;line-height:1.1}
+.pts p{font-size:10.5pt;line-height:1.4;color:#c9cfd4}
+.pts > div:last-child p{color:var(--muted)}
+.fit .note{position:absolute;left:var(--m);right:var(--m);bottom:18mm;max-width:140mm}
+
+.why .head{margin-bottom:4mm}
+.why .intro{max-width:150mm;margin-bottom:8mm}
+.why .t{font-size:9pt}
+.why .t td{padding:3.6mm 3mm}
+.why .t td:nth-child(1){width:27%;font-weight:600}
+.why .t td:nth-child(2){width:31%}
+.why .t td:nth-child(3){color:var(--muted)}
+.why .t tr.hl td{background:var(--ink)!important;color:#fff}
+.why .t tr.hl td:nth-child(3){color:#c9cfd4}
+
+.case{padding:0}
+.case .ph{height:168mm;position:relative}
+.case .ph img{object-position:50% 55%}
+.case .ph .shade{position:absolute;inset:auto 0 0 0;height:50mm;background:rgba(5,7,9,.5)}
+.case .ph .head{position:absolute;left:var(--m);bottom:11mm;color:#fff;font-size:34pt}
+.case .in{padding:11mm var(--m) 0}
+.case .k{font-size:8.5pt;color:var(--muted);margin-bottom:7mm}
+.case .specs{grid-template-columns:repeat(3,1fr)}
+.case .specs .w{font-size:20pt}
+.case .lead{max-width:150mm}
+
+.rec .head{margin-bottom:8mm}
+.rec .specs .w{font-size:22pt}
+.rec .t td:nth-child(1){font-weight:500;width:32%}
+.rec .t td:nth-child(2),.rec .t td:nth-child(3){color:var(--muted)}
+.rec .sub{margin:9mm 0 4mm}
+.rec .marks{display:flex;gap:9mm;align-items:center;margin-bottom:5mm}
+.rec .marks img{height:12mm;width:auto}
+.rec .cr li{font-size:8.5pt;padding:2.2mm 3mm}
+.rec .cr li:nth-child(odd){background:var(--surface)}
+</style>
+
+<!-- 1 Cover -->
+<section class="page field cover">
+  <img class="bg" src="assets/bhp-seri-alam-top.jpg" alt="">
+  <img class="logo" src="assets/logo-white.png" alt="Eternalgy">
+  <div class="in">
+    <h1>Solar for your<br>petrol station.</h1>
+    <div class="side">
+      <p>Proposal for petrol station owners<br><span class="soft">December 2026</span></p>
+      <p class="soft">Own Your Power.<br>Own Your Future.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Eternalgy Sdn Bhd · 202301029164 (1523087-A)</span><span>eternalgy.me</span></div>
+</section>
+
+<!-- 2 Why solar fits -->
+<section class="page field fit">
+  <h2 class="display">Your station runs<br>on daylight.</h2>
+  <p class="lead">A petrol station uses most of its power in daylight, when solar produces, so nearly every unit generated replaces a unit bought from TNB.</p>
+  <div class="pts">
+    <div><h3>Long daytime hours</h3><p>Forecourt lighting, fuel pumps, the convenience store, chillers and air-conditioning all run while the sun is up.</p></div>
+    <div><h3>Roof space you already own</h3><p>The forecourt canopy and the shop roof carry the panels, with no extra land.</p></div>
+    <div><h3>Self-consumption, no export needed</h3><p>Under SELCO, generation is used on site. Our BHP Seri Alam station runs this way.</p></div>
+    <div><h3>A cost you can plan</h3><p>Every unit made on the roof is a unit off the monthly bill.</p></div>
+  </div>
+  <div class="folio"><span>Solar proposal for petrol station owners</span><span>2</span></div>
+</section>
+
+<!-- 3 Why choose Eternalgy -->
+<section class="page why">
+  <h2 class="head">Why choose<br>Eternalgy.</h2>
+  <p class="lead intro">We have already built solar for a petrol station, and one team takes your system from design to decades of output.</p>
+  <table class="t">
+    <thead><tr><th>Reason</th><th>What it means for your station</th><th>Proof</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>We have done a petrol station before</td><td>Your project follows a design already running on a forecourt</td><td class="num">BHP Seri Alam: 126.26 kWp, 214 panels, SELCO, all generation used on site</td></tr>
+      <tr><td>Top-grade, licensed contractor</td><td>Your project is built and approved to the regulators' standards</td><td class="num">CIDB Grade G7 (the highest, no tender value limit) · MyHIJAU Solar PV EPCC, MyHS00025/25 · SEDA Registered PV Service Provider</td></tr>
+      <tr><td>Proven at scale</td><td>You work with a contractor that delivers week after week</td><td class="num">12 MWp+ installed, 1,100+ sites, 60+ commercial and industrial projects since 2023</td></tr>
+      <tr><td>One team, one point of accountability</td><td>One number to call, no finger-pointing between vendors</td><td class="num">Own engineers from design to repair: 62 staff in 5 offices across Johor, Melaka, Negeri Sembilan and Selangor</td></tr>
+      <tr><td>Savings simulated before you sign</td><td>You see your bill after solar, worked out from your own load</td><td>In-house Solar Simulator models the bill hour by hour from the TNB tariff</td></tr>
+      <tr><td>Equipment banks trust</td><td>Long manufacturer warranties on the parts that matter</td><td class="num">JinkoSolar Tiger Neo 3.0 (AAA bankability tier, 30-year power warranty) · SAJ inverters, 10-year warranty; we are SAJ's sole distributor in Malaysia</td></tr>
+      <tr><td>Fast spare parts</td><td>A fault does not leave your station on full TNB tariff for weeks</td><td>Our own warehouses in Johor and Selangor</td></tr>
+      <tr><td>Care after handover</td><td>Problems found early, fixed fast</td><td class="num">eSAJ monitoring 24 hours a day · inspection every 6 months · thermal drone scanning · system-down cases attended within 48 hours</td></tr>
+      <tr><td>Recognised by the industry</td><td>An award-winning, established partner</td><td>Golden Bull Award 2025, Outstanding Bull</td></tr>
+    </tbody>
+  </table>
+  <div class="folio"><span>Solar proposal for petrol station owners</span><span>3</span></div>
+</section>
+
+<!-- 4 Case: BHP Seri Alam -->
+<section class="page case">
+  <div class="ph">
+    <img src="assets/bhp-seri-alam.jpg" alt="Rooftop solar on the BHP Seri Alam petrol station">
+    <div class="shade"></div>
+    <h2 class="head">Already running<br>on a forecourt.</h2>
+  </div>
+  <div class="in">
+    <p class="k">BHP Seri Alam · Petrol station · Seri Alam, Johor · SELCO</p>
+    <div class="specs">
+      <div><p class="w num">126.26 kWp</p><p>solar PV capacity</p></div>
+      <div><p class="w num">214</p><p>solar panels across the station buildings</p></div>
+      <div><p class="w">On site</p><p>all generation used at the station, no export to the grid</p></div>
+    </div>
+    <p class="lead">Designed, built and commissioned by our own team under SELCO, the scheme for self-consumption.</p>
+  </div>
+  <div class="folio"><span>Solar proposal for petrol station owners</span><span>4</span></div>
+</section>
+
+<!-- 5 Track record and credentials -->
+<section class="page rec">
+  <h2 class="head">Built, commissioned,<br>and running.</h2>
+  <div class="specs dark">
+    <div><p class="w num">12 MWp+</p><p>solar PV installed and commissioned</p></div>
+    <div><p class="w num">1,100+</p><p>sites across Peninsular Malaysia</p></div>
+    <div><p class="w num">60+</p><p>commercial and industrial projects</p></div>
+    <div><p class="w">G7</p><p>CIDB grade, the highest</p></div>
+  </div>
+  <table class="t">
+    <thead><tr><th>Project</th><th>Sector</th><th>Scheme</th><th>Key figure</th></tr></thead>
+    <tbody>
+      <tr><td>BHP Seri Alam</td><td>Petrol station</td><td>SELCO</td><td class="num">126.26 kWp, 214 panels, all power used on site</td></tr>
+      <tr><td>PETRONAS Pengerang</td><td>Off-grid site</td><td>Off-grid + battery</td><td class="num">11.16 kWp solar + 48 kWh storage</td></tr>
+      <tr><td>Industrial project, Kota Tinggi</td><td>Industrial</td><td>ATAP</td><td>Major installation at a working plant</td></tr>
+      <tr><td>Beach resort, Pengerang</td><td>Hospitality</td><td>NEM</td><td>Engineered for a coastal environment</td></tr>
+      <tr><td>Taman Rinting</td><td>Residential developer</td><td>SELCO</td><td class="num">104 homes to one standard</td></tr>
+      <tr><td>SHRDC, Shah Alam</td><td>Institutional</td><td>Battery storage</td><td>Centre of Excellence partner</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Credentials on record</p>
+  <div class="marks">
+    <img src="assets/cidb-registered.png" alt="CIDB">
+    <img src="assets/myhijau_plain.png" alt="MyHIJAU">
+    <img src="assets/Seda-Malaysia001.png" alt="SEDA Malaysia">
+  </div>
+  <ul class="cr">
+    <li class="num">CIDB Grade G7, valid to 25 Mar 2027</li>
+    <li class="num">MyHIJAU Solar PV EPCC, MyHS00025/25, valid to 18 Jun 2027</li>
+    <li>SEDA Registered PV Service Provider and Registered PV Investor</li>
+    <li>Suruhanjaya Tenaga certified electrical wiring works</li>
+    <li>MPSEA corporate member</li>
+  </ul>
+  <div class="folio"><span>Installed capacity and sites from Eternalgy's project records as at 21 October 2026.</span><span>5</span></div>
+</section>
+
+<!-- 6 How we deliver -->
+<section class="page deliver">
+  <h2 class="head">From consultation<br>to long-term output.</h2>
+  <div class="steps">
+    <div class="step"><div class="ph"><img src="assets/step-design.jpg" alt=""></div><h3>Consultation</h3><p>We read your electricity bills and simulate your bill after solar.</p></div>
+    <div class="step"><div class="ph"><img src="assets/step-feasibility.jpg" alt=""></div><h3>Site survey and design</h3><p>Our engineers survey the canopy and shop roof, then design the system around your load.</p></div>
+    <div class="step"><div class="ph"><img src="assets/step-approvals.jpg" alt=""></div><h3>Proposal and contract</h3><p>A fixed scope with milestone payments.</p></div>
+    <div class="step"><div class="ph"><img src="assets/step-commissioning.jpg" alt=""></div><h3>Approvals</h3><p>We handle SEDA and TNB applications. Regulator timelines apply.</p></div>
+    <div class="step"><div class="ph"><img src="assets/step-construction.jpg" alt=""></div><h3>Installation and commissioning</h3><p>Built by our own team and tested before handover. Most commercial rooftops take 4 to 8 weeks from survey to commissioning.</p></div>
+    <div class="step"><div class="ph"><img src="assets/thermal-drone-scan.jpg" alt=""></div><h3>Monitoring and maintenance</h3><p>eSAJ monitoring, six-monthly inspection and thermal drone scans, with 3 years of monitoring and workmanship cover.</p></div>
+  </div>
+  <div class="blocks">
+    <div>
+      <h3>Simulated before you sign</h3>
+      <p>Our in-house Solar Simulator models your bill hour by hour from the TNB tariff, so the proposal shows your bill after solar, worked out from your own load.</p>
+    </div>
+    <div>
+      <h3>Spare parts we hold</h3>
+      <p>Sole distributor for SAJ in Malaysia, with our own warehouses in Johor and Selangor for fast replacement.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Solar proposal for petrol station owners</span><span>6</span></div>
+</section>
+
+<!-- 7 Warranty -->
+<section class="page warranty">
+  <h2 class="head">Warranty you can<br>hold us to.</h2>
+  <table class="t wt">
+    <tbody>
+      <tr><td>Module power warranty<br><span class="muted">JinkoSolar Tiger Neo 3.0</span></td><td><div class="bar" style="width:100%"></div></td><td class="num">30 years</td></tr>
+      <tr><td>Module product warranty<br><span class="muted">JinkoSolar</span></td><td><div class="bar" style="width:40%"></div></td><td class="num">12 years</td></tr>
+      <tr><td>Inverter product warranty<br><span class="muted">SAJ</span></td><td><div class="bar" style="width:33.3%"></div></td><td class="num">10 years</td></tr>
+      <tr><td>Installation workmanship<br><span class="muted">Eternalgy</span></td><td><div class="bar" style="width:10%"></div></td><td class="num">3 years</td></tr>
+      <tr><td>System monitoring<br><span class="muted">Eternalgy</span></td><td><div class="bar" style="width:10%"></div></td><td class="num">3 years</td></tr>
+      <tr><td>Technical support<br><span class="muted">Eternalgy</span></td><td><div class="bar" style="width:10%"></div></td><td class="num">3 years</td></tr>
+      <tr><td>Roof leaking<br><span class="muted">Eternalgy</span></td><td><div class="bar" style="width:3.33%"></div></td><td class="num">1 year</td></tr>
+    </tbody>
+  </table>
+  <div class="svc">
+    <div><p class="w">24 h</p><p>eSAJ monitoring, real-time data with alarms.</p></div>
+    <div><p class="w">6 months</p><p>Scheduled inspection: connection checks, cleaning inspection and a performance audit.</p></div>
+    <div><p class="w">48 h</p><p>Urgent cases, system down, attended within 48 hours.</p></div>
+    <div><p class="w">3–5 days</p><p>Standard claims resolved in 3 to 5 working days.</p></div>
+  </div>
+  <p class="sub" style="margin-bottom:3mm">Warranty claims</p>
+  <div class="claim">
+    <div><h3>Submit</h3><p>Hotline, email or WhatsApp.</p></div>
+    <div><h3>Assessment</h3><p>Remote or on-site diagnosis.</p></div>
+    <div><h3>Repair or replace</h3><p>Under warranty.</p></div>
+    <div><h3>Confirmation</h3><p>System retested with you.</p></div>
+  </div>
+  <div class="folio"><span>Warranty terms are subject to manufacturer and contract conditions.</span><span>7</span></div>
+</section>
+
+<!-- 8 Back cover -->
+<section class="page field back">
+  <h2 class="display">Own your power.<br><span class="soft">Own your future.</span></h2>
+  <p class="lead">Send us your station address and your electricity bills. Our engineers return a system design, its yield and your bill after solar.</p>
+  <div class="contact">
+    <div>
+      <p class="num">+60 11-2100 0099<br>eternalgy@atap.solar</p>
+      <p class="webs">eternalgy.me</p>
+    </div>
+    <div><div class="qr"><img src="assets/whatsapp-qr.svg" alt="WhatsApp QR code"></div><p>Scan to WhatsApp us</p></div>
+  </div>
+  <div class="where">
+    <div class="offices">
+      <p><b>Johor Bahru (HQ)</b>01-23, Jalan Mutiara Emas 10/19, Taman Mount Austin, 81100 Johor Bahru, Johor</p>
+      <p><b>Kluang</b>No. 26, Jalan Tasik Indah 1/1, Taman Tasik Indah, 86000 Kluang, Johor</p>
+      <p><b>Melaka</b>Melaka office</p>
+      <p><b>Seremban</b>252 First Floor, Uptown Avenue, Jalan S2 B12, Seremban 2, 70300 Negeri Sembilan</p>
+      <p><b>Klang</b>8, Jalan Permata 8A/KS09, Jln Kg Air Hitam, Taman Perindustrian, 41200 Klang, Selangor</p>
+    </div>
+    <div class="map">
+      <img src="assets/peninsula.png" alt="Map of Peninsular Malaysia with Eternalgy's five offices">
+      <span class="pin l" style="left:30.7%;top:64.1%">Klang</span>
+      <span class="pin l" style="left:46.8%;top:69.3%">Seremban</span>
+      <span class="pin l" style="left:51%;top:78.9%">Melaka</span>
+      <span class="pin r" style="left:69.3%;top:79.3%">Kluang</span>
+      <span class="pin l hq" style="left:85.6%;top:93.2%">Johor Bahru HQ</span>
+    </div>
+  </div>
+  <img class="logo" src="assets/logo-white.png" alt="Eternalgy">
+  <div class="folio"><span></span><span>Eternalgy Sdn Bhd · 202301029164 (1523087-A)</span></div>
+</section>
+
+<script>
+// ?p=N shows a single page (used for page screenshots)
+var p=new URLSearchParams(location.search).get('p');
+if(p){document.querySelectorAll('.page').forEach(function(s,i){if(i+1!=p)s.style.display='none';else s.style.margin='0'});document.body.style.background='#fff'}
+</script>
+</body>
+</html>
