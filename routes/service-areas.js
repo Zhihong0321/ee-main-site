@@ -14,7 +14,7 @@ const DEFAULT_AGENT = {
 const COMPANY = {
   name: 'Eternalgy Sdn Bhd',
   legalName: 'Eternalgy Sdn Bhd',
-  email: 'eternalgy@atap.solar',
+  email: 'sales@eternalgy.me',
   phone: '+60 11-2100 0099',
   wa: '601121000099',
   sameAs: [
