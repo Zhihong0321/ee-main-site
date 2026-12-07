@@ -61,12 +61,34 @@ def to_grey(html):
     return re.sub(r'(rgba?)\(([^)]*)\)', grey_rgba, html)
 
 
-GREY_IMG = '<style>img{filter:grayscale(1)}</style>\n'
+# B&W print style: photos stay (in grey). Large dark fills print as muddy, streaky
+# blocks on a mono laser, so dark pages and dark boxes become white with black
+# text and a thin black outline.
+MONO_CSS = '''<style>
+img{filter:grayscale(1)}
+.field{background:#fff!important;color:#000!important}
+.field .soft,.field .small,.field .lead,.field .folio{color:#444!important}
+.pts > div,.specs.dark > div,.blocks > div:last-child,.claim > div,.lead-row > div,.incent > div,.caps .ev,.s-save{background:#fff!important;color:#000!important;border:.35mm solid #000}
+.pts p,.pts > div:last-child p,.specs.dark p,.claim p,.lead-row p,.incent p,.caps .ev p,.caps .ev .for{color:#333!important}
+.why .t tr.hl td{background:#fff!important;color:#000!important;border-top:.35mm solid #000;border-bottom:.35mm solid #000}
+.why .t tr.hl td:nth-child(3){color:#333!important}
+.figs p,.tl td.m,.back .lead,.offices p,.contact .webs,.qr + p{color:#333!important}
+.figs b,.tl td{color:#000!important}
+.tl tbody tr:not(.gap):nth-child(odd) td{background:#fff!important;border-bottom:.2mm solid #000}
+.qr{border:.35mm solid #000}
+.map img{opacity:.22}
+.pin{color:#000!important}
+.field b,.offices b,.offices p b{color:#000!important}
+.pin::before{background:#000!important}
+</style>
+'''
 
 
 def build(pages, mono):
-    h = head.replace('</head>', GREY_IMG + '</head>') if mono else head
+    h = head + MONO_CSS if mono else head  # last, so it beats the document's own styles
     secs = '\n'.join(sections[p - 1] for p in pages)
+    if mono:
+        secs = secs.replace('assets/logo-white.png', 'assets/logo-ink.png')  # white logo vanishes on a white page
     html = h + (to_grey(secs) if mono else secs) + '\n</body>\n</html>\n'
     if mono:
         html = to_grey(html)
