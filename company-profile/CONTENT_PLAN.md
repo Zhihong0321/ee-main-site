@@ -266,7 +266,7 @@ Foot: *Warranty terms are subject to manufacturer and contract conditions.*
 **Headline:** **Own your power. Own your future.**
 Line: *Share your site address and electricity bills. Our engineers recommend the scheme that fits your load profile and return a system design, yield and payback.* — WEB
 
-Contact: +60 11-2100 0099 · admin@eternalgy.com · eternalgy.me · eternalgy.com · solarpanels.my
+Contact: +60 11-2100 0099 · sales@eternalgy.me · eternalgy.me · eternalgy.com · solarpanels.my
 WhatsApp QR → `https://wa.me/601121000099` (generated from the number; same link as the website).
 
 Offices:
