@@ -6,10 +6,10 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Leads - Eternalgy</title>
   <style>
-    :root { --paper: #ecebe5; --ink: #161616; --ink-2: #55615a; --rule: #cfcdc4; --green: #1f7a4d; --bad: #b3261e; }
+    :root { --paper: #ecebe5; --card: #fbfaf6; --ink: #161616; --ink-2: #55615a; --rule: #cfcdc4; --green: #1f7a4d; --bad: #b3261e; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    main { max-width: 1400px; margin: 0 auto; padding: 24px 16px 48px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
     h1 { font-weight: 400; font-size: 26px; margin: 0 0 4px; }
     .meta { color: var(--ink-2); margin: 0 0 20px; font-size: 13px; }
     .meta a { color: var(--ink-2); }
@@ -17,16 +17,28 @@
     input[type=password] { font: inherit; padding: 10px 12px; border: 1px solid var(--rule); background: #fff; }
     button { font: inherit; padding: 10px 14px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
     .err { color: var(--bad); font-size: 13px; margin: 0; }
-    .wrap { overflow-x: auto; border-top: 1px solid var(--ink); }
-    table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; white-space: nowrap; }
-    th { font-weight: 500; color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-    td.wrapcell { white-space: normal; min-width: 180px; color: var(--ink-2); }
-    .yes { color: var(--green); font-weight: 500; }
     .empty { padding: 32px 0; color: var(--ink-2); }
-    form.del { margin: 0; }
+    .lead { background: var(--card); border: 1px solid var(--rule); margin: 0 0 14px; padding: 14px 16px; }
+    .lead-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 10px; }
+    .lead-head .who { font-size: 18px; font-weight: 500; }
+    .lead-head .phone { font-size: 16px; }
+    .lead-head .when { color: var(--ink-2); font-size: 13px; }
+    .lead-head .id { color: var(--ink-2); font-size: 12px; }
+    .lead-head form.del { margin: 0 0 0 auto; }
     form.del button { padding: 2px 8px; font-size: 12px; background: none; color: var(--bad); border: 1px solid var(--rule); }
     form.del button:hover { border-color: var(--bad); }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 14px; }
+    dt { color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+    dd { margin: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .yes { color: var(--green); font-weight: 500; }
+    .note { color: var(--ink-2); font-size: 13px; font-style: italic; }
+    details { margin-top: 10px; border-top: 1px dashed var(--rule); padding-top: 8px; }
+    summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+    details dl { margin-top: 8px; font-size: 13px; }
+    @media (max-width: 560px) {
+      dl { grid-template-columns: 1fr; gap: 0; }
+      dd { margin-bottom: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -40,38 +52,96 @@
     <button type="submit">View submissions</button>
   </form>
 <% } else { %>
-  <h1>Free assessment submissions</h1>
+<%
+  // Everything below is guarded: a missing or odd field never stops a lead from showing.
+  const txt = (v) => {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'object') { try { return JSON.stringify(v); } catch (e) { return String(v); } }
+    return String(v).trim();
+  };
+  const blank = (v) => { const s = txt(v); return !s || s === 'Not specified'; };
+  const payloadOf = (l) => {
+    let p = l && l.payload;
+    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = { raw: p }; } }
+    return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+  };
+  const when = (d) => {
+    if (!d) return '';
+    try { const t = new Date(d); return isNaN(t) ? txt(d) : t.toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short' }); }
+    catch (e) { return txt(d); }
+  };
+  const FORM_NAMES = { 'head-start': 'Head Start page (/solar/, name + phone only)' };
+  const LABELS = {
+    timestamp: 'Sent at (browser)', source: 'Form', name: 'Name', phone: 'Phone', bill: 'TNB bill', property: 'Property',
+    state: 'State / location', has_quote: 'Has quote', consent_pdpa: 'PDPA consent', offer: 'Offer', page: 'Page',
+    page_lang: 'Page language', language: 'Browser language', viewport: 'Screen size', user_agent: 'Device / browser',
+    gclid: 'Google click ID (gclid)', gbraid: 'gbraid', wbraid: 'wbraid', utm_source: 'UTM source', utm_medium: 'UTM medium',
+    utm_campaign: 'UTM campaign', utm_term: 'UTM keyword', utm_content: 'UTM content', matchtype: 'Match type', device: 'Ad device',
+    v: 'Page variant', landing: 'Landing path', referrer: 'Came from'
+  };
+  const device = (ua) => {
+    const s = txt(ua); if (!s) return '';
+    const os = /iPhone|iPad/.test(s) ? 'iPhone/iPad' : /Android/.test(s) ? 'Android' : /Windows/.test(s) ? 'Windows' : /Mac OS/.test(s) ? 'Mac' : 'Other';
+    const br = /SamsungBrowser/.test(s) ? 'Samsung Internet' : /Edg\//.test(s) ? 'Edge' : /CriOS|Chrome\//.test(s) ? 'Chrome' : /FxiOS|Firefox\//.test(s) ? 'Firefox' : /Safari\//.test(s) ? 'Safari' : 'browser';
+    const inApp = /FBAN|FBAV|Instagram/.test(s) ? ' (in Facebook/Instagram app)' : '';
+    return os + ' · ' + br + inApp;
+  };
+%>
+  <h1>Lead submissions</h1>
   <p class="meta"><%= leads.length %> shown, newest first<%= leads.length === limit ? ` (latest ${limit})` : '' %> · times in Malaysia (GMT+8) · <a href="/leads/logout">Sign out</a></p>
+  <p class="meta">The /solar/ Head Start page asks only for name and phone. Bill, property and state (location) come only from the older assessment form; no form asks for a street address.</p>
   <% if (!leads.length) { %>
     <p class="empty">No submissions yet.</p>
   <% } else { %>
-  <div class="wrap">
-    <table>
-      <thead><tr><th>#</th><th>Received</th><th>Name</th><th>Phone</th><th>TNB bill</th><th>Property</th><th>State</th><th>Has quote</th><th>Form</th><th>Ad / source</th><th>Page</th><th></th></tr></thead>
-      <tbody>
-      <% leads.forEach(function (l) { %>
-        <tr>
-          <td><%= l.id %></td>
-          <td><%= new Date(l.created_at).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short' }) %></td>
-          <td><%= l.name %></td>
-          <td><a href="https://wa.me/<%= String(l.phone).replace(/\D/g, '') %>" target="_blank" rel="noopener"><%= l.phone %></a></td>
-          <td><%= l.bill %></td>
-          <td><%= l.property %></td>
-          <td><%= l.state %></td>
-          <td><%- l.has_quote ? '<span class="yes">Yes</span>' : 'No' %></td>
-          <td><%= l.source %></td>
-          <td class="wrapcell"><%= [l.utm_source, l.utm_campaign, l.utm_term].filter(Boolean).join(' · ') || (l.gclid ? 'Google Ads (gclid)' : '-') %></td>
-          <td class="wrapcell"><%= l.page %></td>
-          <td>
-            <form class="del" method="post" action="/leads/<%= l.id %>/delete" onsubmit="return confirm(this.dataset.msg)" data-msg="Delete lead #<%= l.id %> (<%= l.name %>)? This cannot be undone.">
-              <button type="submit">Delete</button>
-            </form>
-          </td>
-        </tr>
-      <% }) %>
-      </tbody>
-    </table>
-  </div>
+  <% leads.forEach(function (l) {
+       let p = {}; try { p = payloadOf(l); } catch (e) { p = {}; }
+       const pick = (k) => (!blank(l && l[k]) ? txt(l[k]) : (!blank(p[k]) ? txt(p[k]) : ''));
+       const phone = pick('phone');
+       const ad = [pick('utm_source'), txt(p.utm_medium), pick('utm_campaign'), pick('utm_term')].filter(Boolean).join(' · ')
+                  || (pick('gclid') || p.gbraid || p.wbraid ? 'Google Ads (click ID present)' : '');
+       const rows = [
+         ['Form', FORM_NAMES[pick('source')] || pick('source')],
+         ['Offer', txt(p.offer)],
+         ['TNB bill', pick('bill')],
+         ['Property', pick('property')],
+         ['State / location', pick('state')],
+         ['Has quote', (l && l.has_quote) || p.has_quote === 'yes' ? 'Yes' : ''],
+         ['Ad / source', ad],
+         ['Came from', txt(p.referrer)],
+         ['Page', pick('page')],
+         ['Device', device(p.user_agent)],
+         ['Language', [txt(p.page_lang) && ('page ' + txt(p.page_lang)), txt(p.language) && ('browser ' + txt(p.language))].filter(Boolean).join(' · ')],
+         ['IP address', txt(l && l.ip_address)]
+       ].filter(r => r[1]);
+       const extra = Object.keys(p).filter(k => !blank(p[k]));
+  %>
+    <article class="lead">
+      <div class="lead-head">
+        <span class="who"><%= pick('name') || '(no name)' %></span>
+        <% if (phone) { %><a class="phone" href="https://wa.me/<%= phone.replace(/\D/g, '') %>" target="_blank" rel="noopener"><%= phone %></a><% } else { %><span class="note">(no phone)</span><% } %>
+        <span class="when"><%= when(l && l.created_at) %></span>
+        <span class="id">#<%= l && l.id %></span>
+        <form class="del" method="post" action="/leads/<%= l && l.id %>/delete" onsubmit="return confirm(this.dataset.msg)" data-msg="Delete lead #<%= l && l.id %> (<%= pick('name') %>)? This cannot be undone.">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+      <dl>
+        <% rows.forEach(function (r) { %>
+          <dt><%= r[0] %></dt><dd><% if (r[1] === 'Yes') { %><span class="yes">Yes</span><% } else { %><%= r[1] %><% } %></dd>
+        <% }) %>
+      </dl>
+      <% if (extra.length) { %>
+      <details>
+        <summary>Everything this lead sent (<%= extra.length %> fields)</summary>
+        <dl>
+          <% extra.forEach(function (k) { %>
+            <dt><%= LABELS[k] || k %></dt><dd><%= txt(p[k]) %></dd>
+          <% }) %>
+        </dl>
+      </details>
+      <% } %>
+    </article>
+  <% }) %>
   <% } %>
 <% } %>
 </main>
