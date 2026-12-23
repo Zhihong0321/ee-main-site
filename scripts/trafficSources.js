@@ -59,6 +59,11 @@ const HUMAN_PAGE = `(
 // Coming from another page of this site is not a new visit.
 const FROM_OUTSIDE = `lower(coalesce(substring(referer from '^[A-Za-z-]+://([^/:?#]+)'), '')) !~ '(^|\\.)eternalgy\\.me$|^localhost$|^127\\.0\\.0\\.1$|^ee-main-site.*\\.railway\\.app$'`;
 
+// Our own page checks look like visits from Google. A check adds ?owncheck=1 to one address, and every
+// visit from that same connection is then labelled as ours, past visits included.
+const OWN = `(ip_address IN (SELECT ip_address FROM main_site_visitor_logs WHERE url LIKE '%owncheck=1%'))`;
+const VISIT_SOURCE = `CASE WHEN ${OWN} THEN 'Our own checks' ELSE ${sourceSql('referer', 'url')} END`;
+
 const SPAN = {
   '24h': `visited_at >= NOW() - INTERVAL '24 hours'`,
   '7d': `visited_at >= NOW() - INTERVAL '7 days'`,
@@ -92,7 +97,7 @@ async function getTrafficSources(opts) {
   const clicksNow = now.replace(/visited_at/g, 'clicked_at');
 
   const bySource = (when) => `
-    SELECT ${sourceSql('referer', 'url')} AS source,
+    SELECT ${VISIT_SOURCE} AS source,
            COUNT(*)::int AS visits, COUNT(DISTINCT ip_address)::int AS people
     FROM main_site_visitor_logs
     WHERE ${when} AND ${HUMAN_PAGE} AND ${FROM_OUTSIDE}
@@ -105,10 +110,10 @@ async function getTrafficSources(opts) {
     rows('sources', bySource(now), params),
     before ? rows('previous period', bySource(before), params) : null,
     rows('landing pages', `
-      SELECT split_part(url, '?', 1) AS page, ${sourceSql('referer', 'url')} AS source, COUNT(*)::int AS visits
+      SELECT split_part(url, '?', 1) AS page, ${VISIT_SOURCE} AS source, COUNT(*)::int AS visits
       FROM main_site_visitor_logs
       WHERE ${now} AND ${HUMAN_PAGE} AND ${FROM_OUTSIDE}
-        AND ${sourceSql('referer', 'url')} NOT IN ('Direct or unknown', 'Other websites', 'Probably bots')
+        AND ${VISIT_SOURCE} NOT IN ('Direct or unknown', 'Other websites', 'Probably bots', 'Our own checks')
       GROUP BY 1, 2 ORDER BY visits DESC, page LIMIT 25`, params),
     rows('AI readers', `
       SELECT CASE ${readerCase} END AS assistant, split_part(url, '?', 1) AS page, COUNT(*)::int AS reads
