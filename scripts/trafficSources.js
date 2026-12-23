@@ -59,9 +59,8 @@ const HUMAN_PAGE = `(
 // Coming from another page of this site is not a new visit.
 const FROM_OUTSIDE = `lower(coalesce(substring(referer from '^[A-Za-z-]+://([^/:?#]+)'), '')) !~ '(^|\\.)eternalgy\\.me$|^localhost$|^127\\.0\\.0\\.1$|^ee-main-site.*\\.railway\\.app$'`;
 
-// Our own page checks look like visits from Google. A check adds ?owncheck=1 to one address, and every
-// visit from that same connection is then labelled as ours, past visits included.
-const OWN = `(ip_address IN (SELECT ip_address FROM main_site_visitor_logs WHERE url LIKE '%owncheck=1%'))`;
+// Our own page checks look like visits from Google, so each one adds ?owncheck=1 to the address.
+const OWN = `(url LIKE '%owncheck=1%')`;
 const VISIT_SOURCE = `CASE WHEN ${OWN} THEN 'Our own checks' ELSE ${sourceSql('referer', 'url')} END`;
 
 const SPAN = {
