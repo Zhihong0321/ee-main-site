@@ -114,6 +114,7 @@ async function getTrafficSources(opts) {
       SELECT CASE ${readerCase} END AS assistant, split_part(url, '?', 1) AS page, COUNT(*)::int AS reads
       FROM main_site_visitor_logs
       WHERE ${now} AND (${readerAny})
+        AND status_code < 400 AND ${cleanPath} !~ '/\\.' AND ${cleanPath} !~ '^/robots\\.txt'
       GROUP BY 1, 2 ORDER BY reads DESC, page LIMIT 25`, params),
     rows('contact clicks', `
       SELECT kind, page, ${sourceSql('entry_referer', 'entry_url')} AS source, COUNT(*)::int AS clicks
