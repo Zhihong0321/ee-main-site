@@ -19,6 +19,17 @@ const UPDATES = [
       'The active rebate is the <strong>SuRIA Home Rebate</strong> (effective <strong>1 June 2026 to 31 December 2026</strong>).',
       'The active rebate is the <strong>SuRIA Home Rebate</strong>, which has been extended. Apply to SEDA by <strong>31 March 2027</strong>, then send the claim to TNB by <strong>30 June 2027</strong>, after the system is installed and commissioned. (Source: PETRA statement, 16 December 2026. Checked 23 December 2026.)'
     ]
+  },
+  {
+    name: 'New FAQ: SuRIA Bakti rebate for places of worship and welfare homes',
+    sql: `INSERT INTO main_site_faqs (category, question, answer, html_answer)
+          SELECT 'financial', $1::text, $2::text, $3::text
+           WHERE NOT EXISTS (SELECT 1 FROM main_site_faqs WHERE question = $1::text)`,
+    params: [
+      'Can a mosque, temple, church or welfare home get a solar rebate in Malaysia?',
+      'Yes. **SuRIA Bakti** gives registered places of worship and welfare homes **RM1,000 per kWac**, up to **RM10,000 per premises**. It runs from **1 January to 31 December 2027**, with RM150 million set aside. Welfare homes can be government-funded or run on public donations. (Source: PETRA statement, 16 December 2026. Checked 23 December 2026.)',
+      '<p>Yes. <strong>SuRIA Bakti</strong> gives registered places of worship and welfare homes <strong>RM1,000 per kWac</strong>, up to <strong>RM10,000 per premises</strong>. It runs from <strong>1 January to 31 December 2027</strong>, with RM150 million set aside. Welfare homes can be government-funded or run on public donations. (Source: PETRA statement, 16 December 2026. Checked 23 December 2026.)</p>'
+    ]
   }
 ];
 

@@ -21,6 +21,9 @@
       <p class="sec-head__r lede">Eternalgy serves <%= st.townCount %> towns across <%= st.stateName %>, Malaysia. Find your town below and call the sales contact for a free solar quote.</p>
     </div>
 
+    <% var sp = (typeof statePages !== 'undefined' ? statePages : []).filter(function (p) { return p.agent === st.stateSlug || (st.stateSlug === 'federal-territories' && p.slug === 'kuala-lumpur'); })[0]; if (sp) { %>
+    <p style="margin-top: 20px;"><a href="<%= sp.path %>" style="color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px;"><%= sp.title %>: monthly output, rebates and our work</a></p>
+    <% } %>
     <div style="display: grid; gap: 48px; margin-top: 48px;">
       <% st.districts.forEach(function(d) { if (d.towns && d.towns.length) { %>
         <div class="reveal" style="border-top: 1px solid var(--line); padding-top: 32px;">

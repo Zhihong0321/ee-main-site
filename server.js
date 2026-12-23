@@ -11,6 +11,7 @@ const { getTrafficSources, initContactClicks, saveContactClick } = require('./sc
 const { applyContentUpdates } = require('./scripts/contentUpdates');
 const { computeDailyReport, generateMissingReports } = require('./scripts/dailyReport');
 const registerServiceAreas = require('./routes/service-areas');
+const { registerStatePages, listStatePages } = require('./routes/state-pages');
 const serviceAreas = require('./data/service-areas');
 
 const app = express();
@@ -135,6 +136,9 @@ const MAIN_PHONE = '+601121000099';
 function withCallablePhones(rows) {
   return rows.map(b => (!b.phone || /\*/.test(b.phone)) ? Object.assign({}, b, { phone: MAIN_PHONE }) : b);
 }
+
+// English state pages, for links in the footer and on the service-area pages
+app.locals.statePages = listStatePages().filter(p => p.lang === 'en');
 
 // Middleware: Set Global View Parameters for Canonicalization
 app.use((req, res, next) => {
@@ -1148,6 +1152,16 @@ app.get('/sitemap.xml', async (req, res) => {
       xml += `  </url>\n`;
     });
 
+    // Add state pages (/solar-{state}, /ms/..., /zh/...)
+    listStatePages().forEach(p => {
+      xml += `  <url>\n`;
+      xml += `    <loc>${baseUrl}${p.path}</loc>\n`;
+      xml += `    <lastmod>${p.lastmod}</lastmod>\n`;
+      xml += `    <changefreq>weekly</changefreq>\n`;
+      xml += `    <priority>0.9</priority>\n`;
+      xml += `  </url>\n`;
+    });
+
     // Add service-area hub pages (/agent, /agent/{state})
     xml += `  <url>\n`;
     xml += `    <loc>${baseUrl}/agent</loc>\n`;
@@ -1944,6 +1958,12 @@ app.get('/llms.txt', async (req, res) => {
     md += `- [FAQ](${baseUrl}/faq): Frequently Asked Questions concerning net-metering policies (Solar ATAP), Monier roof warranties, 3-phase upgrades, and cost calculations.\n`;
     md += `- [Visitor Analysis](${baseUrl}/visitor-analysis): Real-time analysis dashboard of AI bot crawlers and search index traffic telemetry.\n\n`;
 
+    md += `## Solar by State (Peninsular Malaysia)\n`;
+    listStatePages().forEach(p => {
+      md += `- [${p.title}](${baseUrl}${p.path}): ${p.summary}\n`;
+    });
+    md += `\n`;
+
     md += `## Solar PV Engineering Guidelines & Tips\n`;
     if (tipsRes.rows.length > 0) {
       tipsRes.rows.forEach(t => {
@@ -2457,6 +2477,7 @@ app.get('/visitor_analysis', (req, res) => {
 // 🗺️ SERVICE-AREA / LOCAL AGENT PAGES
 // ==========================================
 registerServiceAreas(app, getBaseUrl);
+registerStatePages(app, getBaseUrl);
 
 // ==========================================
 // 🔗 DYNAMIC ROUTING & CATCH-ALL ROUTE

@@ -1,0 +1,110 @@
+<%- include('partials/b2b-head') %>
+<body>
+<main>
+<header class="shero">
+  <nav class="nav" aria-label="Main">
+    <a href="/"><img src="/logo.png" alt="Eternalgy" width="117" height="42"></a>
+    <div class="nav-r">
+      <% if (languages.length > 1) { %><div class="lang"><% languages.forEach(function (l) { %><% if (l.on) { %><b><%= l.label %></b><% } else { %><a href="<%= l.path %>" lang="<%= l.code %>" hreflang="<%= l.code %>"><%= l.label %></a><% } %><% }); %></div><% } %>
+      <details class="menu-d">
+        <summary><%= t.menu %></summary>
+        <div class="panel">
+          <a href="/">Eternalgy</a>
+          <a href="/about-solar-pv-epc-company">Company and EPC services</a>
+          <a href="/#projects">Projects</a>
+          <a href="/agent">Service areas</a>
+          <a href="/faq">FAQ</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+  <div class="top">
+    <h1><%= c.h1 %></h1>
+    <div>
+      <p class="ans"><%= c.answer %></p>
+      <div class="acts"><a class="btn btn--light" href="<%= wa %>"><%= t.send %></a><a class="tlink" href="#<%= c.jump ? (c.jumpTo || 'first') : 'limits' %>"><%= c.jump || t.jump %></a></div>
+    </div>
+  </div>
+  <div class="chart">
+    <h2><%= t.chart(city) %></h2>
+    <ol class="bars"><% bars.forEach(function (b) { %><li class="<%= b.cls %>"><b><%= b.v %></b><i style="--v:<%= b.h %>"></i><span><%= b.m %></span></li><% }); %></ol>
+    <p class="src"><%= t.chartNote(city) %></p>
+  </div>
+</header>
+
+<% (c.sections || []).forEach(function (s, i) { %>
+<section class="wrap sec two"<% if (i === 0) { %> id="first"<% } %>>
+  <% if (s.rows) { %>
+  <div><h2 class="h-head"><%= s.h %></h2><% (s.p || []).forEach(function (x) { %><p><%= x %></p><% }); %></div>
+  <div>
+    <table class="t stack"><% if (s.head) { %><thead><tr><% s.head.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead><% } %><tbody><% s.rows.forEach(function (r) { %>
+      <tr><% r.forEach(function (x, j) { %><% if (j === 0) { %><th scope="row"><%= x %></th><% } else { %><td><%= x %></td><% } %><% }); %></tr><% }); %></tbody></table>
+    <% if (s.sources) { %><p class="src"><%= t.sources %>: <% s.sources.forEach(function (x, j) { %><%= j ? ', ' : '' %><a href="<%= x[1] %>"><%= x[0] %></a><% }); %>. <%= t.checked %></p><% } %>
+  </div>
+  <% } else { %>
+  <h2 class="h-head"><%= s.h %></h2>
+  <div class="say"><% (s.p || []).forEach(function (x) { %><p><%= x %></p><% }); %></div>
+  <% } %>
+</section>
+<% }); %>
+
+<% var shots = (c.work || []).filter(function (w) { return w.img; }); var others = (c.work || []).filter(function (w) { return !w.img; }); %>
+<% if (shots.length || others.length) { %>
+<section class="wrap sec<%= shots.length > 1 ? '' : ' two' %>" id="work">
+  <h2 class="h-head"><%= t.work(name) %></h2>
+  <div>
+    <% if (shots.length) { %><div class="jobs<%= shots.length === 1 ? ' one' : '' %>"><% shots.forEach(function (w) { %><figure><img src="<%= w.img %>" alt="<%= w.alt || w.t %>" loading="lazy"><figcaption><b><%= w.t %></b><%= w.d %></figcaption></figure><% }); %></div><% } %>
+    <% if (others.length) { %><table class="t<%= shots.length ? ' more' : '' %>"><tbody><% others.forEach(function (w) { %><tr><th scope="row"><%= w.t %></th><td><% if (w.href) { %><a class="tlink" href="<%= w.href %>"><%= w.d %></a><% } else { %><%= w.d %><% } %></td></tr><% }); %></tbody></table><% } %>
+  </div>
+</section>
+<% } %>
+
+<section class="bill sec"><div class="wrap">
+  <h2 class="h-head"><%= t.billH %></h2>
+  <div class="nums num"><div class="was"><span><%= t.before %></span><b>RM504.67</b></div><div><span><%= t.after %></span><b>RM143.09</b></div></div>
+  <p class="src"><%= t.billNote %></p>
+</div></section>
+
+<section class="wrap sec two" id="limits">
+  <div><h2 class="h-head"><%= t.limitsH %></h2><p><%= t.limitsP %></p></div>
+  <div>
+    <table class="t"><thead><tr><% t.limitsHead.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead><tbody><% t.limits.forEach(function (r) { %><tr><th scope="row"><%= r[0] %></th><td><%= r[1] %></td><td><%= r[2] %></td></tr><% }); %></tbody></table>
+    <p class="reb"><b><%= t.suria[0] %></b><%= t.suria[1] %></p>
+    <p class="src"><%= t.sources %>: <a href="<%= seda %>">SEDA Malaysia, Solar ATAP</a>, <a href="<%= petra %>">PETRA, SuRIA</a>. <%= t.checked %></p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2 class="h-head"><%= t.careH %></h2>
+  <div class="jobs after">
+    <figure><img src="/images/b2b/real/thermal-drone-scan.webp" alt="Thermal drone scan beside a normal photo of the same solar roof" width="1500" height="598" loading="lazy"><figcaption><%= t.careImg %></figcaption></figure>
+    <table class="t"><tbody><% t.care.forEach(function (r) { %><tr><th scope="row"><%= r[0] %></th><td><%= r[1] %></td></tr><% }); %></tbody></table>
+  </div>
+</section>
+
+<section class="wrap sec two qa">
+  <h2 class="h-head"><%= t.qaH(name) %></h2>
+  <div><% qa.forEach(function (x, i) { %><details<%= i === 0 ? ' open' : '' %>><summary><%= x[0] %></summary><p><%= x[1] %></p></details><% }); %></div>
+</section>
+
+<section class="wrap sec two">
+  <h2 class="h-head"><%= t.areasH %></h2>
+  <div class="areas">
+    <p><%= c.areas %></p>
+    <% if (townPath) { %><p><a href="<%= townPath %>"><%= t.townList(name) %></a></p><% } %>
+    <% if (near.length) { %><p><%= t.alsoIn %> <% near.forEach(function (n, i) { %><%= i ? ' · ' : '' %><a href="<%= n.path %>"><%= n.name %></a><% }); %></p><% } %>
+  </div>
+</section>
+
+<section class="wrap cta" id="contact">
+  <h2 class="h-head"><%= t.send %></h2>
+  <div>
+    <p><%= t.ctaP %><% if (offices.length) { %> <%= t.visit %> <%= offices.join(' · ') %><% } %></p>
+    <div class="acts"><a class="btn" href="<%= wa %>">WhatsApp <%= phone %></a><a class="tlink" href="mailto:sales@eternalgy.me">sales@eternalgy.me</a></div>
+  </div>
+</section>
+</main>
+<%- include('partials/b2b-footer') %>
+<script src="/js/contact-clicks.js" defer></script>
+</body>
+</html>
