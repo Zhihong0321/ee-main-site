@@ -15,8 +15,8 @@ window.EG_T = {
   '• I already have a quote to compare.': '• 我已有报价，想做比较。',
 
   // rebate countdown, form
-  'day left to commission': '距调试截止',
-  'days left to commission': '距调试截止',
+  'day left to apply': '距申请截止',
+  'days left to apply': '距申请截止',
   'Step 1 of 2': '第 1 步，共 2 步',
   'Step 2 of 2': '第 2 步，共 2 步',
   'Sending…': '发送中…',

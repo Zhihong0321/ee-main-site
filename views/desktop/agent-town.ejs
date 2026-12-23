@@ -29,12 +29,12 @@
 <section class="section" style="padding-top:0;">
   <div class="wrap">
     <div class="reveal geo-speakable" style="background: var(--panel); border: 1px solid var(--line); padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 22px;">
-      <span class="eyebrow no-tick" style="font-size: 13px; color: var(--accent-deep);">Area representative for <%= record.town %></span>
+      <span class="eyebrow no-tick" style="font-size: 13px; color: var(--accent-deep);">Eternalgy sales contact for <%= record.town %></span>
       <h2 style="font-family: var(--font-display); font-size: clamp(24px, 3.5vw, 34px); font-weight: 500; color: var(--ink); line-height: 1.2; margin: 0;">
         <%= agent.name %> covers <%= record.town %>
       </h2>
       <p style="font-size: 16px; color: var(--ink-2); line-height: 1.6; max-width: 60ch;">
-        We install, invest in and maintain commercial &amp; industrial solar PV in <%= record.town %>, <%= record.district %>, <%= record.stateName %>. <%= agent.name %> is the named area representative for this locality — backed by Eternalgy's in-house engineering team and CIDB Grade G7 registration.
+        We install, invest in and maintain commercial &amp; industrial solar PV in <%= record.town %>, <%= record.district %>, <%= record.stateName %>. <%= agent.name %> is your Eternalgy sales contact here — backed by Eternalgy's in-house engineering team and CIDB Grade G7 registration.
       </p>
       <dl style="display:grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; font-size: 14.5px; color: var(--ink-2);">
         <dt style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep);">Town</dt>
@@ -47,7 +47,7 @@
         <dt style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep);">Parent</dt>
         <dd style="margin:0; color: var(--ink);"><%= record.parent %></dd>
         <% } %>
-        <dt style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep);">Representative</dt>
+        <dt style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep);">Sales contact</dt>
         <dd style="margin:0; color: var(--ink);"><%= agent.name %></dd>
         <dt style="font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep);">Mobile</dt>
         <dd style="margin:0; color: var(--ink);"><a href="https://wa.me/<%= agent.wa %>"><%= agent.phone %></a></dd>
@@ -56,7 +56,7 @@
         <a class="btn btn--accent" href="https://wa.me/<%= agent.wa %>" target="_blank" rel="noopener">Call / WhatsApp <%= agent.phone %><span class="arrow">↗</span></a>
         <a class="btn btn--ghost" href="https://wa.me/<%= agent.wa %>" target="_blank" rel="noopener">Get a free quote</a>
       </div>
-      <p class="cta__meta" style="font-family: var(--font-mono); font-size: 13px; color: var(--ink-2);">Area representative: <%= agent.name %> · <%= agent.phone %> · sales@eternalgy.me</p>
+      <p class="cta__meta" style="font-family: var(--font-mono); font-size: 13px; color: var(--ink-2);">Eternalgy sales contact: <%= agent.name %> · <%= agent.phone %> · sales@eternalgy.me</p>
     </div>
   </div>
 </section>
@@ -163,7 +163,7 @@
   <div class="wrap">
     <div class="cta__grid">
       <div>
-        <span class="eyebrow no-tick" style="color:var(--on-accent); opacity:.7;">Your <%= record.town %> area representative</span>
+        <span class="eyebrow no-tick" style="color:var(--on-accent); opacity:.7;">Your Eternalgy sales contact</span>
         <h2 class="display" style="margin-top:18px;"><span class="mark" style="background-image:linear-gradient(transparent 62%, rgba(255,255,255,.35) 62%);">Solar PV in <%= record.town %></span><br><span class="mark" style="background-image:linear-gradient(transparent 62%, rgba(255,255,255,.35) 62%);"><%= record.town %> 太阳能</span></h2>
       </div>
       <div>
@@ -172,7 +172,7 @@
           <a class="btn btn--light" href="https://wa.me/<%= agent.wa %>" target="_blank" rel="noopener">Call <%= agent.phone %> <span class="arrow">↗</span></a>
           <a class="btn" href="https://wa.me/<%= agent.wa %>" target="_blank" rel="noopener" style="background:transparent;border-color:var(--on-accent);color:var(--on-accent);">Request a quote</a>
         </div>
-        <p class="cta__meta" style="margin-top:24px;">Area representative: <%= agent.name %> &nbsp;·&nbsp; <%= agent.phone %> &nbsp;·&nbsp; <a href="https://eternalgy.me" target="_blank" rel="noopener">eternalgy.me</a></p>
+        <p class="cta__meta" style="margin-top:24px;">Eternalgy sales contact: <%= agent.name %> &nbsp;·&nbsp; <%= agent.phone %> &nbsp;·&nbsp; <a href="https://eternalgy.me" target="_blank" rel="noopener">eternalgy.me</a></p>
       </div>
     </div>
   </div>

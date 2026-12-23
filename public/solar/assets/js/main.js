@@ -120,7 +120,7 @@
     if (days <= 0) { document.body.classList.add('rebate-ended'); return; }
     var d = $('[data-days]'), l = $('[data-days-label]');
     if (d) d.textContent = days;
-    if (l) l.textContent = tr(days === 1 ? 'day left to commission' : 'days left to commission');
+    if (l) l.textContent = tr(days === 1 ? 'day left to apply' : 'days left to apply');
   })();
   var rebateActive = !document.body.classList.contains('rebate-ended');
 

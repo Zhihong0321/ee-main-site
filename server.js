@@ -6,7 +6,9 @@ const slugify = require('slugify');
 require('dotenv').config();
 
 const db = require('./db');
-const { trackVisitor } = require('./scripts/visitorTracker');
+const { trackVisitor, classifyVisitor } = require('./scripts/visitorTracker');
+const { getTrafficSources, initContactClicks, saveContactClick } = require('./scripts/trafficSources');
+const { applyContentUpdates } = require('./scripts/contentUpdates');
 const { computeDailyReport, generateMissingReports } = require('./scripts/dailyReport');
 const registerServiceAreas = require('./routes/service-areas');
 const serviceAreas = require('./data/service-areas');
@@ -25,7 +27,9 @@ app.use(express.urlencoded({ extended: true }));
 // Residential solar ads landing page (static, from "Solar Ads Landing Page"):
 // /solar/ opens the simple "Head start" subsidy page (head-start.html; the old 3D house deck stays at /solar/deck.html); the page uses relative asset paths, so it needs the trailing slash
 // (Express matches /solar and /solar/ alike, so check the raw path)
-app.get('/solar', (req, res) => {
+// (these pages are served before the general visit tracking below, so they are tracked here)
+app.get(/^\/solar\/[\w-]+\.html$/, detectDevice, trackVisitor);
+app.get('/solar', detectDevice, trackVisitor, (req, res) => {
   const [pathname, query] = req.originalUrl.split('?');
   if (!pathname.endsWith('/')) return res.redirect(301, '/solar/' + (query ? '?' + query : ''));
   res.sendFile(path.join(__dirname, 'public', 'solar', 'head-start.html'));
@@ -89,7 +93,9 @@ db.initDb()
   .then(backfillDailyReports)
   .catch(err => {
     console.error('Database initialization failed:', err);
-  });
+  })
+  .then(initContactClicks)
+  .then(applyContentUpdates);
 
 const dailyReportTimer = setInterval(backfillDailyReports, 60 * 60 * 1000);
 if (dailyReportTimer.unref) dailyReportTimer.unref();
@@ -1287,6 +1293,12 @@ app.post('/api/leads', express.text({ type: 'text/plain', limit: '20kb' }), asyn
   }
 });
 
+// WhatsApp, phone and email taps (sent by public/js/contact-clicks.js). Always answers OK.
+app.post('/api/contact-click', express.text({ type: '*/*', limit: '8kb' }), (req, res) => {
+  res.status(204).end();
+  saveContactClick(req.body, classifyVisitor(req.get('User-Agent') || '').type);
+});
+
 // Protected: read captured leads, newest first (?limit=, default 100)
 app.get('/api/leads', authenticateApiKey, async (req, res) => {
   try {
@@ -1972,8 +1984,8 @@ app.get('/llms.txt', async (req, res) => {
     }
     md += `\n`;
 
-    md += `## Solar PV Service Areas & Area Representatives (All Towns)\n`;
-    md += `Eternalgy has a named area representative covering every town below. Each HTML page also has AI-readable alternates at \`?format=md\` and \`?format=json\`.\n\n`;
+    md += `## Solar PV Service Areas & Sales Contacts (All Towns)\n`;
+    md += `Eternalgy has a sales contact for every town below. Each HTML page also has AI-readable alternates at \`?format=md\` and \`?format=json\`.\n\n`;
     md += `- [All service areas](${baseUrl}/agent): Hub page listing every state.\n`;
     md += `- Full knowledge dump: ${baseUrl}/llms-full.txt\n`;
     serviceAreas.states.forEach(st => {
@@ -2070,9 +2082,9 @@ app.get('/llms-full.txt', async (req, res) => {
     });
     md += `---\n\n`;
 
-    // 6. Service areas & named area representatives
-    md += `# Section 6: Solar PV Service Areas & Area Representatives\n\n`;
-    md += `Eternalgy covers solar PV installation across Malaysia. Each town has a named area representative. Use the HTML page, or the AI-readable \`?format=md\` / \`?format=json\` alternates.\n\n`;
+    // 6. Service areas & sales contacts
+    md += `# Section 6: Solar PV Service Areas & Sales Contacts\n\n`;
+    md += `Eternalgy covers solar PV installation across Malaysia. Each town has an Eternalgy sales contact. Use the HTML page, or the AI-readable \`?format=md\` / \`?format=json\` alternates.\n\n`;
     serviceAreas.states.forEach(st => {
       md += `## ${st.stateName} (${st.townCount} areas)\n\n`;
       st.districts.forEach(d => {
@@ -2171,6 +2183,18 @@ app.get('/sitemap-news.xml', async (req, res) => {
   }
 });
 
+
+// Route: Where visitors come from, as data (totals only, no IP addresses).
+// ?timeframe=24h|7d|30d|all, or ?date=YYYY-MM-DD for one GMT+8 day.
+app.get('/visitor-analysis/sources', async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
+  try {
+    res.json(await getTrafficSources({ timeframe: req.query.timeframe, date: req.query.date }));
+  } catch (err) {
+    console.error('Traffic sources failed:', err);
+    res.json({ error: 'These numbers could not be read just now.' });
+  }
+});
 
 // Route: Visitor Analysis Dashboard
 app.get('/visitor-analysis/daily', async (req, res) => {
@@ -2397,6 +2421,11 @@ app.get('/visitor-analysis', async (req, res) => {
       return res.json({ timeframe, summary, timeline, aiBots, seoBots, topPages, recentLogs });
     }
 
+    const trafficSources = await getTrafficSources({ timeframe }).catch(err => {
+      console.error('Traffic sources failed:', err);
+      return null;
+    });
+
     res.render('visitor-analysis', {
       timeframe,
       summary,
@@ -2406,6 +2435,7 @@ app.get('/visitor-analysis', async (req, res) => {
       seoBots,
       topPages,
       recentLogs,
+      trafficSources,
       title: 'Visitor Analysis & Bot Traffic Dashboard - Eternalgy',
       meta_description: 'Real-time monitoring and analytics of human users, search engine spiders, and LLM AI training bot traffic.',
       schemaData: null,

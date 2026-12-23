@@ -1,0 +1,32 @@
+<%
+  const ts = (typeof trafficSources !== 'undefined' && trafficSources) || {};
+  const mob = typeof compact !== 'undefined' && compact;
+  const box = mob ? 'table-box-mobile' : 'table-box';
+  const wrap = mob ? 'table-wrapper-mobile' : 'table-wrapper';
+  const kinds = { whatsapp: 'WhatsApp', phone: 'Phone', email: 'Email' };
+  const tables = [
+    { id: 'sources', title: 'Where visitors come from', rows: ts.sources, empty: 'No visits in this period.',
+      head: ['Source', 'Visits', 'People', 'Visits, period before'],
+      cells: r => [r.source, r.visits, r.people, r.previousVisits == null ? '–' : r.previousVisits] },
+    { id: 'landings', title: 'First page opened, by source', rows: ts.landings, empty: 'No visits from search, AI, ads or social in this period.',
+      head: ['Page', 'Source', 'Visits'], cells: r => [r.page, r.source, r.visits] },
+    { id: 'contacts', title: 'WhatsApp, phone and email taps', rows: ts.contacts, empty: 'No taps in this period. Counting started on 23 December 2026.',
+      head: ['Page', 'Tap', 'Visit came from', 'Taps'], cells: r => [r.page, kinds[r.kind] || r.kind, r.source, r.clicks] },
+    { id: 'ai-reads', title: 'Pages AI assistants opened to answer someone', rows: ts.aiReads, empty: 'None in this period.',
+      head: ['Page', 'Assistant', 'Times'], cells: r => [r.page, r.assistant, r.reads] }
+  ];
+%>
+<% tables.forEach(t => { %>
+  <div class="<%= box %>" id="<%= t.id %>">
+    <h3><%= t.title %></h3>
+    <% if (!Array.isArray(t.rows)) { %><p style="color:var(--text-muted);">These numbers could not be read just now.</p>
+    <% } else if (!t.rows.length) { %><p style="color:var(--text-muted);"><%= t.empty %></p>
+    <% } else { %>
+    <div class="<%= wrap %>"><table>
+      <thead><tr><% t.head.forEach((h, i) => { %><th<% if (i && typeof t.cells(t.rows[0])[i] === 'number') { %> style="text-align:right;"<% } %>><%= h %></th><% }) %></tr></thead>
+      <tbody><% t.rows.forEach(r => { %><tr><% t.cells(r).forEach(c => { %><td<% if (typeof c === 'number') { %> style="text-align:right;"<% } %>><%= c %></td><% }) %></tr><% }) %></tbody>
+    </table></div>
+    <% } %>
+    <% if (t.id === 'sources' && ts.note) { %><p style="color:var(--text-muted); font-size:0.85rem; margin-top:12px;"><%= ts.note %></p><% } %>
+  </div>
+<% }) %>

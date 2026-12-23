@@ -1,5 +1,5 @@
 // ============================================================
-// Eternalgy solar agents (area representatives).
+// Eternalgy sales contacts, assigned to town pages by rotation (not local representatives).
 // Source: public.user where access_level contains 'sales'.
 // Excluded: blocked, GAN LAI SOON, JASON LAW, no-mobile / N/A,
 //           duplicate KOH YEONG CHERNG (kept 017-804 2329).
@@ -8,7 +8,7 @@
 // all /agent/{state}/{town} pages.
 // ============================================================
 module.exports = [
-  { name: 'ADMIN', phone: '+60 11-6878 0422' },
+  { name: 'Eternalgy sales team', phone: '+60 11-6878 0422' },
   { name: 'ANG KOK XING', phone: '+60 11-1098 8627' },
   { name: 'Azharuddin bin abdullah', phone: '+60 18-918 7004' },
   { name: 'Beckham Koh Pay Kern', phone: '+60 11-5588 1260' },

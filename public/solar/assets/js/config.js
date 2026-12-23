@@ -26,7 +26,7 @@ window.EG_CONFIG = {
 
   // --- SuRIA Home rebate window (shown only until the deadline) ------------------
   rebate: {
-    deadline: '2026-12-31',          // YYYY-MM-DD, end of day Malaysia time
+    deadline: '2027-03-31',          // last day to apply to SEDA (PETRA statement, 16 Dec 2026); YYYY-MM-DD, end of day Malaysia time
     ratePerKwac: 600,
     cap: 3000
   },

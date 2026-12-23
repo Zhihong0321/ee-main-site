@@ -497,11 +497,11 @@ Because Solar ATAP does not allow rollovers, systems must be sized to match your
           question: 'What government rebates are currently available (SuRIA Home vs SolaRIS)?',
           answer: `The previous SolaRIS rebate program (offering up to RM4,000) concluded in April 2025. 
 
-The active rebate is the **SuRIA Home Rebate** (effective **1 June 2026 to 31 December 2026**).
+The active rebate is the **SuRIA Home Rebate**, which has been extended. Apply to SEDA by **31 March 2027**, then send the claim to TNB by **30 June 2027**, after the system is installed and commissioned. (Source: PETRA statement, 16 December 2026. Checked 23 December 2026.)
 * **Mechanism**: Provides **RM600 per kWac** cash rebate, capped at a maximum of **RM3,000** (reached at 5 kWac).
 * **Eligibility**: Restricted to Malaysian citizens who are first-time domestic solar applicants under the Solar ATAP program. 
 * **Disbursement**: Paid directly to the bank account of the registered TNB account holder.`,
-          html_answer: `<p>The previous SolaRIS rebate program (offering up to RM4,000) concluded in April 2025.</p>\n<p>The active rebate is the <strong>SuRIA Home Rebate</strong> (effective <strong>1 June 2026 to 31 December 2026</strong>).</p>\n<ul>\n<li><strong>Mechanism</strong>: Provides <strong>RM600 per kWac</strong> cash rebate, capped at a maximum of <strong>RM3,000</strong> (reached at 5 kWac).</li>\n<li><strong>Eligibility</strong>: Restricted to Malaysian citizens who are first-time domestic solar applicants under the Solar ATAP program.</li>\n<li><strong>Disbursement</strong>: Paid directly to the bank account of the registered TNB account holder.</li>\n</ul>`
+          html_answer: `<p>The previous SolaRIS rebate program (offering up to RM4,000) concluded in April 2025.</p>\n<p>The active rebate is the <strong>SuRIA Home Rebate</strong>, which has been extended. Apply to SEDA by <strong>31 March 2027</strong>, then send the claim to TNB by <strong>30 June 2027</strong>, after the system is installed and commissioned. (Source: PETRA statement, 16 December 2026. Checked 23 December 2026.)</p>\n<ul>\n<li><strong>Mechanism</strong>: Provides <strong>RM600 per kWac</strong> cash rebate, capped at a maximum of <strong>RM3,000</strong> (reached at 5 kWac).</li>\n<li><strong>Eligibility</strong>: Restricted to Malaysian citizens who are first-time domestic solar applicants under the Solar ATAP program.</li>\n<li><strong>Disbursement</strong>: Paid directly to the bank account of the registered TNB account holder.</li>\n</ul>`
         },
         {
           category: 'structural',

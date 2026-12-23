@@ -41,6 +41,15 @@ function classifyVisitor(ua, pathname = '') {
 
   // 1. LLM / AI Bots
   const aiBots = [
+    { name: 'ChatGPT-User', pattern: 'chatgpt-user' },
+    { name: 'Perplexity-User', pattern: 'perplexity-user' },
+    { name: 'Claude-User', pattern: 'claude-user' },
+    { name: 'Claude-SearchBot', pattern: 'claude-searchbot' },
+    { name: 'MistralAI-User', pattern: 'mistralai-user' },
+    { name: 'DuckAssistBot', pattern: 'duckassistbot' },
+    { name: 'Meta-ExternalAgent', pattern: 'meta-externalagent' },
+    { name: 'Bytespider', pattern: 'bytespider' },
+    { name: 'Amazonbot', pattern: 'amazonbot' },
     { name: 'GPTBot', pattern: 'gptbot' },
     { name: 'OAI-SearchBot', pattern: 'oai-searchbot' },
     { name: 'ClaudeBot', pattern: 'claudebot' },

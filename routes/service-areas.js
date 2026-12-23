@@ -74,8 +74,8 @@ const WHY_CHOOSE_US = [
   },
   {
     tag: 'TAX SAVINGS',
-    title: '60% GITA allowance',
-    text: 'MyHIJAU-certified solar PV EPCC services (MGTC). Solar qualifies for 60% GITA and battery storage for 100%, until 31 December 2026.'
+    title: 'GITA green tax allowance',
+    text: 'MyHIJAU-certified solar PV EPCC services (MGTC). Budget 2027 extends the Green Investment Tax Allowance (GITA) to 31 December 2030 and changes which solar and storage projects qualify. We help you check the current rules before you invest.'
   },
   {
     tag: 'PROVEN',
@@ -134,15 +134,15 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     return [
       {
         q: `Does Eternalgy install solar PV in ${record.town}?`,
-        a: `Yes. Solar PV in ${record.town} is within our service region (${record.district}, ${record.stateName}). ${agent.name} is the area representative for this ${localityLabel(record)}, and Eternalgy's nationwide engineering team delivers the project.`
+        a: `Yes. Solar PV in ${record.town} is within our service region (${record.district}, ${record.stateName}). ${agent.name} is the Eternalgy sales contact for this ${localityLabel(record)}, and Eternalgy's nationwide engineering team delivers the project.`
       },
       {
         q: `${record.town} 太阳能谁负责？`,
-        a: `${record.town} 太阳能由 ${agent.name} 负责（区域代表）。致电或 WhatsApp ${agent.phone} 即可预约免费勘查与报价。Solar PV in ${record.town} is handled by ${agent.name}.`
+        a: `${record.town} 太阳能由 ${agent.name} 负责（Eternalgy 销售联系人）。致电或 WhatsApp ${agent.phone} 即可预约免费勘查与报价。Solar PV in ${record.town} is handled by ${agent.name}.`
       },
       {
-        q: `Who is the solar PV area representative in ${record.town}?`,
-        a: `${agent.name} is Eternalgy's area representative for Solar PV in ${record.town} and ${record.town} 太阳能. Call or WhatsApp ${agent.phone} for a free consultation, site survey and quote.`
+        q: `Who is the Eternalgy sales contact for solar PV in ${record.town}?`,
+        a: `${agent.name} is the Eternalgy sales contact for Solar PV in ${record.town} and ${record.town} 太阳能. Call or WhatsApp ${agent.phone} for a free consultation, site survey and quote.`
       },
       {
         q: `How much does solar PV cost in ${record.town}?`,
@@ -154,7 +154,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
       },
       {
         q: `Why choose Eternalgy for solar PV in ${record.town}?`,
-        a: `Eternalgy is a CIDB Grade G7 contractor with its own certified engineering team, a SEDA-registered RPVSP and PV investor, and MyHIJAU-certified for solar PV EPCC services. Every installation carries a 3-year workmanship warranty and 1-year roof leak cover, backed by 12 MWp+ installed, 1,100+ sites commissioned and 60+ C&I projects across Malaysia — with ${agent.name} as your local area representative in ${record.town}.`
+        a: `Eternalgy is a CIDB Grade G7 contractor with its own certified engineering team, a SEDA-registered RPVSP and PV investor, and MyHIJAU-certified for solar PV EPCC services. Every installation carries a 3-year workmanship warranty and 1-year roof leak cover, backed by 12 MWp+ installed, 1,100+ sites commissioned and 60+ C&I projects across Malaysia — with ${agent.name} as your Eternalgy sales contact.`
       },
       {
         q: `Is Eternalgy licensed to install solar PV in ${record.town}?`,
@@ -203,11 +203,11 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
       note: record.note || null,
       localityType: localityLabel(record),
       geoRegion: STATE_ISO[record.stateName] || STATE_ISO[record.state] || 'MY',
-      areaRepresentative: {
+      salesContact: {
         name: agent.name,
         phone: agent.phone,
         whatsapp: 'https://wa.me/' + agent.wa,
-        role: `Area representative for ${record.town}, ${record.stateName}`
+        role: `Eternalgy sales contact for ${record.town}, ${record.stateName}`
       },
       coverage: coverageSentence(record),
       keywords: [`Solar PV in ${record.town}`, `${record.town} 太阳能`],
@@ -239,7 +239,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     lines.push('');
     lines.push(payload.coverage);
     lines.push('');
-    lines.push(`**Area representative:** ${agent.name}`);
+    lines.push(`**Eternalgy sales contact:** ${agent.name}`);
     lines.push(`**Mobile / WhatsApp:** ${agent.phone}`);
     lines.push(`**WhatsApp link:** https://wa.me/${agent.wa}`);
     lines.push(`**Town:** ${record.town}`);
@@ -247,7 +247,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     lines.push(`**State:** ${record.stateName}, Malaysia`);
     if (record.parent) lines.push(`**Parent locality:** ${record.parent}`);
     lines.push('');
-    lines.push(`To get started, call ${agent.name} (area representative for ${record.town}) at ${agent.phone} for a free consultation, site survey and solar PV quote.`);
+    lines.push(`To get started, call ${agent.name} (Eternalgy sales contact for ${record.town}) at ${agent.phone} for a free consultation, site survey and solar PV quote.`);
     lines.push('');
     lines.push('## What we offer in ' + record.town);
     SERVICES.forEach((s) => lines.push('- ' + s));
@@ -258,7 +258,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     });
     lines.push('');
     lines.push(`## Our service area covers ${record.town}`);
-    lines.push(`Residents and businesses in ${record.town} can rely on ${agent.name}, our area representative, plus a nationwide CIDB Grade G7 engineering team.`);
+    lines.push(`Residents and businesses in ${record.town} can rely on ${agent.name}, your Eternalgy sales contact, plus a nationwide CIDB Grade G7 engineering team.`);
     lines.push('');
     lines.push('## FAQ');
     payload.faqs.forEach((f) => {
@@ -294,12 +294,13 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
       '@graph': [
         org,
         {
-          '@type': 'Person',
+          '@type': agent.name === 'Eternalgy sales team' ? 'Organization' : 'Person',
           '@id': personId,
           name: agent.name,
           telephone: agent.phone,
-          jobTitle: `Area representative — ${record.town}, ${record.stateName}`,
-          worksFor: { '@id': org['@id'] },
+          ...(agent.name === 'Eternalgy sales team'
+            ? { parentOrganization: { '@id': org['@id'] } }
+            : { jobTitle: 'Eternalgy sales contact', worksFor: { '@id': org['@id'] } }),
           url: townUrl
         },
         {
@@ -344,7 +345,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
             },
             serviceUrl: 'https://wa.me/' + agent.wa
           },
-          description: payload.coverage + ` Call area representative ${agent.name} at ${agent.phone} for a free quote.`,
+          description: payload.coverage + ` Call ${agent.name} at ${agent.phone} for a free quote.`,
           url: townUrl
         },
         {
@@ -403,8 +404,8 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
         {
           '@type': 'CollectionPage',
           '@id': baseUrl + '/agent#webpage',
-          name: 'Solar PV Service Areas & Area Representatives in Malaysia',
-          description: 'Eternalgy covers every state in Malaysia with named solar PV area representatives. Find the service area for your town.',
+          name: 'Solar PV Service Areas & Sales Contacts in Malaysia',
+          description: 'Eternalgy covers every state in Malaysia with a sales contact for every town. Find the service area for your town.',
           url: baseUrl + '/agent',
           inLanguage: 'en-MY',
           about: { '@id': baseUrl + '#organization' }
@@ -433,8 +434,8 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
         }))
       });
     } else if (format === 'raw' || format === 'md') {
-      let md = '# Solar PV Service Areas & Area Representatives in Malaysia\n\n';
-      md += 'Eternalgy covers solar PV installation across every state in Malaysia. Each town page names the area representative for that locality.\n\n';
+      let md = '# Solar PV Service Areas & Sales Contacts in Malaysia\n\n';
+      md += 'Eternalgy covers solar PV installation across every state in Malaysia. Each town page names an Eternalgy sales contact.\n\n';
       serviceAreas.states.forEach((st) => {
         md += `## ${st.stateName} (${st.townCount} areas)\n`;
         st.districts.forEach((d) => {
@@ -449,8 +450,8 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
 
     res.render('agent-index', {
       states: serviceAreas.states,
-      title: 'Solar PV Service Areas & Area Representatives in Malaysia - Eternalgy',
-      meta_description: 'Find your Eternalgy solar PV area representative. We cover every state and town in Malaysia — call the named agent for a free solar quote.',
+      title: 'Solar PV Service Areas & Sales Contacts in Malaysia - Eternalgy',
+      meta_description: 'Find your Eternalgy solar sales contact. We cover every state and town in Malaysia — call the sales contact for a free solar quote.',
       schemaData,
       currentTab: 'agent',
       geoPlacename: 'Malaysia',
@@ -473,7 +474,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
           '@type': 'CollectionPage',
           '@id': baseUrl + '/agent/' + state + '#webpage',
           name: `Solar PV Service Areas in ${st.stateName}`,
-          description: `Eternalgy's solar PV area representatives serve ${st.townCount} towns across ${st.stateName}, Malaysia.`,
+          description: `Eternalgy serves ${st.townCount} towns across ${st.stateName}, Malaysia.`,
           url: baseUrl + '/agent/' + state,
           inLanguage: 'en-MY',
           about: {
@@ -505,14 +506,14 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
           towns: d.towns.map((t) => ({
             town: t.town,
             url: `${baseUrl}/agent/${t.stateSlug}/${t.townSlug}`,
-            areaRepresentative: t.agent ? { name: t.agent.name, phone: t.agent.phone } : null
+            salesContact: t.agent ? { name: t.agent.name, phone: t.agent.phone } : null
           }))
         }))
       });
     } else if (format === 'raw' || format === 'md') {
       let md = `# Solar PV in ${st.stateName}\n`;
       md += `# ${st.stateName} 太阳能\n\n`;
-      md += `Eternalgy covers ${st.townCount} towns in ${st.stateName}, Malaysia. Search: Solar PV in ${st.stateName} · ${st.stateName} 太阳能. Each page names the area representative for that locality.\n\n`;
+      md += `Eternalgy covers ${st.townCount} towns in ${st.stateName}, Malaysia. Search: Solar PV in ${st.stateName} · ${st.stateName} 太阳能. Each page names an Eternalgy sales contact.\n\n`;
       st.districts.forEach((d) => {
         md += '## ' + d.district + '\n';
         d.towns.forEach((t) => {
@@ -527,7 +528,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     res.render('agent-state', {
       st,
       title: `${st.stateName} 太阳能 | Solar PV in ${st.stateName} - Eternalgy`,
-      meta_description: `${st.stateName} 太阳能 · Solar PV in ${st.stateName}. Eternalgy area representatives serve ${st.townCount} towns. Find your town and call the named agent for a free quote.`,
+      meta_description: `${st.stateName} 太阳能 · Solar PV in ${st.stateName}. Eternalgy serves ${st.townCount} towns. Find your town and call the sales contact for a free quote.`,
       meta_keywords: `${st.stateName} 太阳能, Solar PV in ${st.stateName}, solar PV ${st.stateName}`,
       schemaData,
       currentTab: 'agent',
@@ -568,7 +569,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
       faqs,
       why: WHY_CHOOSE_US,
       title: `${record.town} 太阳能 | Solar PV in ${record.town}, ${record.stateName}`,
-      meta_description: `${record.town} 太阳能 · Solar PV in ${record.town}, ${record.stateName}. Area representative ${agent.name} (${agent.phone}) covers ${record.town} in ${record.district}. Free site survey and quote.`,
+      meta_description: `${record.town} 太阳能 · Solar PV in ${record.town}, ${record.stateName}. Eternalgy sales contact ${agent.name} (${agent.phone}) for ${record.town}, ${record.district}. Free site survey and quote.`,
       meta_keywords: `${record.town} 太阳能, Solar PV in ${record.town}, solar PV ${record.town}, ${record.town} solar, ${record.stateName} solar PV`,
       schemaData,
       currentTab: 'agent',
