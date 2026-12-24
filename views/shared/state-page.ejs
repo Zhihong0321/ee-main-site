@@ -10,6 +10,8 @@
         <summary><%= t.menu %></summary>
         <div class="panel">
           <a href="/">Eternalgy</a>
+          <a href="<%= homePath %>"><%= t.homeSolar %></a>
+          <a href="<%= answersPath %>"><%= t.answersNav %></a>
           <a href="/about-solar-pv-epc-company">Company and EPC services</a>
           <a href="/#projects">Projects</a>
           <a href="/agent">Service areas</a>
@@ -38,7 +40,7 @@
   <div><h2 class="h-head"><%= s.h %></h2><% (s.p || []).forEach(function (x) { %><p><%= x %></p><% }); %></div>
   <div>
     <table class="t stack"><% if (s.head) { %><thead><tr><% s.head.forEach(function (h) { %><th scope="col"><%= h %></th><% }); %></tr></thead><% } %><tbody><% s.rows.forEach(function (r) { %>
-      <tr><% r.forEach(function (x, j) { %><% if (j === 0) { %><th scope="row"><%= x %></th><% } else { %><td><%= x %></td><% } %><% }); %></tr><% }); %></tbody></table>
+      <tr><% r.forEach(function (x, j) { %><% if (j === 0) { %><th scope="row"><%= x %></th><% } else { %><td<% if (s.head && s.head[j]) { %> data-l="<%= s.head[j] %>"<% } %>><%= x %></td><% } %><% }); %></tr><% }); %></tbody></table>
     <% if (s.sources) { %><p class="src"><%= t.sources %>: <% s.sources.forEach(function (x, j) { %><%= j ? ', ' : '' %><a href="<%= x[1] %>"><%= x[0] %></a><% }); %>. <%= t.checked %></p><% } %>
   </div>
   <% } else { %>
@@ -92,6 +94,7 @@
   <div class="areas">
     <p><%= c.areas %></p>
     <% if (townPath) { %><p><a href="<%= townPath %>"><%= t.townList(name) %></a></p><% } %>
+    <p><a href="<%= homePath %>"><%= t.homeSolar %></a> · <a href="<%= answersPath %>"><%= t.answersNav %></a></p>
     <% if (near.length) { %><p><%= t.alsoIn %> <% near.forEach(function (n, i) { %><%= i ? ' · ' : '' %><a href="<%= n.path %>"><%= n.name %></a><% }); %></p><% } %>
   </div>
 </section>

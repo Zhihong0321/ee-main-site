@@ -12,6 +12,7 @@ const { applyContentUpdates } = require('./scripts/contentUpdates');
 const { computeDailyReport, generateMissingReports } = require('./scripts/dailyReport');
 const registerServiceAreas = require('./routes/service-areas');
 const { registerStatePages, listStatePages } = require('./routes/state-pages');
+const { registerGuidePages, listGuidePages } = require('./routes/guide-pages');
 const serviceAreas = require('./data/service-areas');
 
 const app = express();
@@ -1162,6 +1163,16 @@ app.get('/sitemap.xml', async (req, res) => {
       xml += `  </url>\n`;
     });
 
+    // Add guide pages (/home-solar, /answers, /answers/{question}, /ms/..., /zh/...)
+    listGuidePages().forEach(p => {
+      xml += `  <url>\n`;
+      xml += `    <loc>${baseUrl}${p.path}</loc>\n`;
+      xml += `    <lastmod>${p.lastmod}</lastmod>\n`;
+      xml += `    <changefreq>weekly</changefreq>\n`;
+      xml += `    <priority>${p.kind === 'home' ? '0.9' : '0.8'}</priority>\n`;
+      xml += `  </url>\n`;
+    });
+
     // Add service-area hub pages (/agent, /agent/{state})
     xml += `  <url>\n`;
     xml += `    <loc>${baseUrl}/agent</loc>\n`;
@@ -1964,6 +1975,12 @@ app.get('/llms.txt', async (req, res) => {
     });
     md += `\n`;
 
+    md += `## Home Solar and Common Questions\n`;
+    listGuidePages().forEach(p => {
+      md += `- [${p.title}](${baseUrl}${p.path}): ${p.summary}\n`;
+    });
+    md += `\n`;
+
     md += `## Solar PV Engineering Guidelines & Tips\n`;
     if (tipsRes.rows.length > 0) {
       tipsRes.rows.forEach(t => {
@@ -2478,6 +2495,7 @@ app.get('/visitor_analysis', (req, res) => {
 // ==========================================
 registerServiceAreas(app, getBaseUrl);
 registerStatePages(app, getBaseUrl);
+registerGuidePages(app, getBaseUrl);
 
 // ==========================================
 // 🔗 DYNAMIC ROUTING & CATCH-ALL ROUTE

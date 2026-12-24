@@ -92,6 +92,8 @@ function buildPage(s, lang, baseUrl) {
     t, c, name, city, qa, near, offices: offices.map(officeLine),
     languages: langsOf(s).map((l) => ({ code: TEXT[l].htmlLang, label: TEXT[l].label, path: pagePath(s.slug, l), on: l === lang })),
     bars: kwh.map((v, i) => ({ v: v.toLocaleString('en-US'), h: (v / max).toFixed(3), m: t.months[i] || '', cls: v === max ? 'hi' : v === min ? 'lo' : '' })),
+    homePath: `${lang === 'en' ? '' : '/' + lang}/home-solar`,
+    answersPath: `${lang === 'en' ? '' : '/' + lang}/answers`,
     townPath: s.agent ? `/agent/${s.agent}` : null,
     phone: PHONE, wa: WA, petra: PETRA, seda: SEDA
   };

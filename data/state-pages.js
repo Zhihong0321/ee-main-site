@@ -458,7 +458,7 @@ const SEDA = 'https://www.seda.gov.my/reportal/?p=3262';
 
 const TEXT = {
   en: {
-    htmlLang: 'en-MY', ogLocale: 'en_MY', label: 'English', menu: 'Menu', home: 'Home',
+    htmlLang: 'en-MY', ogLocale: 'en_MY', label: 'English', menu: 'Menu', home: 'Home', homeSolar: 'Solar for homes', answersNav: 'Solar questions, answered',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     send: 'Send us your TNB bill', jump: 'See the rebate and limits',
     chart: (c) => `What 10 kWp makes in ${c}, month by month (kWh)`,
@@ -480,7 +480,7 @@ const TEXT = {
     ctaP: 'An engineer will work out your system size and your new bill.', visit: 'Or visit us at'
   },
   ms: {
-    htmlLang: 'ms-MY', ogLocale: 'ms_MY', label: 'Bahasa Malaysia', menu: 'Menu', home: 'Laman utama',
+    htmlLang: 'ms-MY', ogLocale: 'ms_MY', label: 'Bahasa Malaysia', menu: 'Menu', home: 'Laman utama', homeSolar: 'Solar untuk rumah', answersNav: 'Soal jawab solar',
     months: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'],
     send: 'Hantar bil TNB anda', jump: 'Lihat rebat dan had',
     chart: (c) => `Penjanaan 10 kWp di ${c}, bulan demi bulan (kWh)`,
@@ -502,7 +502,7 @@ const TEXT = {
     ctaP: 'Jurutera kami akan mengira saiz sistem dan bil baharu anda.', visit: 'Atau datang ke'
   },
   zh: {
-    htmlLang: 'zh-Hans-MY', ogLocale: 'zh_CN', label: '中文', menu: '菜单', home: '首页',
+    htmlLang: 'zh-Hans-MY', ogLocale: 'zh_CN', label: '中文', menu: '菜单', home: '首页', homeSolar: '住宅太阳能', answersNav: '太阳能问答',
     months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
     send: '把 TNB 电费单发给我们', jump: '查看回扣和上限',
     chart: (c) => `10 kWp 系统在${c}每月发多少电（度）`,
@@ -524,5 +524,16 @@ const TEXT = {
     ctaP: '工程师会为您计算系统大小和新的电费。', visit: '或到访我们的办事处：'
   }
 };
+
+// Malay and Chinese for the other nine states are written in data/state-translations.js.
+const TRANSLATIONS = require('./state-translations');
+STATES.forEach((s) => {
+  const x = TRANSLATIONS[s.slug];
+  if (!x) return;
+  Object.assign(s.name, x.name);
+  Object.assign(s.city, x.city);
+  if (x.ms) s.ms = x.ms;
+  if (x.zh) s.zh = x.zh;
+});
 
 module.exports = { STATES, TEXT, OFFICES, PETRA, SEDA };

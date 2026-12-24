@@ -75,7 +75,7 @@ const WHY_CHOOSE_US = [
   {
     tag: 'TAX SAVINGS',
     title: 'GITA green tax allowance',
-    text: 'MyHIJAU-certified solar PV EPCC services (MGTC). Budget 2027 extends the Green Investment Tax Allowance (GITA) to 31 December 2030 and changes which solar and storage projects qualify. We help you check the current rules before you invest.'
+    text: 'MyHIJAU-certified solar PV EPCC services (MGTC). From 1 January 2027, Budget 2027 lists solar for own use under the Green Investment Tax Allowance (GITA) only together with a battery, at 100%, until 31 December 2030. We help you check the rules with MGTC before you invest.'
   },
   {
     tag: 'PROVEN',
