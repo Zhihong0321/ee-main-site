@@ -33,6 +33,56 @@ const UPDATES = [
   }
 ];
 
+// Exact phrases in articles, corrected in the text and in the HTML copy. [what, old, new].
+// The new text never contains the old text, so running it again changes nothing.
+const ARTICLE_FIXES = [
+  ['SuRIA deadline in the Solar ATAP guide (SEDA notice, checked 24 December 2026)',
+    'Schedule installations to ensure system commissioning occurs before the December 31, 2026 deadline to claim',
+    'Send the Solar ATAP application to SEDA by March 31, 2027, and complete the installation and the TNB submission by June 30, 2027, to claim'],
+  ['GITA dates in the Solar ATAP guide (Budget 2027, Appendix 25)',
+    'the government has extended key fiscal incentives to December 31, 2026, to encourage private-sector solar investment.',
+    'the current GITA rules run until December 31, 2026. Budget 2027 changes them from January 1, 2027.'],
+  ['GITA rate in the Solar ATAP guide (Budget 2027, Appendix 25)',
+    'Provides a 60% allowance on qualifying solar capital expenditure.',
+    'Provides a 60% allowance on solar bought by December 31, 2026. From January 1, 2027 to December 31, 2030, Budget 2027 lists solar for own use only together with battery storage, at 100%. (Checked 24 December 2026.)'],
+  ['GITA advice in the Solar ATAP guide (Budget 2027, Appendix 25)',
+    'to claim the 60% GITA tax allowance,',
+    'to claim the GITA tax allowance (from January 1, 2027, solar for own use needs battery storage to qualify),'],
+  ['Our CIDB grade in the Solar ATAP guide', 'CIDB Grade G3', 'CIDB Grade G7'],
+  ['Unconfirmed 70% subsidy: introduction',
+    'can utilize two primary financial incentive programs to lower their upfront investment',
+    'can use the SuRIA Home rebate to lower their cost'],
+  ['Unconfirmed 70% subsidy: heading', 'The 70% Capacity Subsidy and RM 9,800 Rebate', 'Correction: 70% subsidy, unconfirmed'],
+  ['Unconfirmed 70% subsidy: text',
+    'Residential applicants can claim a 70% capacity subsidy capped at RM 9,800.',
+    'An earlier version of this guide listed a 70% subsidy. We found no official source for it, so please do not count on it. The official home rebate is SuRIA Home, below. (Checked 24 December 2026.)'],
+  ['Unconfirmed 70% subsidy: payback',
+    'For a typical 4 kWac to 6 kWac system costing RM 18,000, this rebate cuts the upfront investment by more than half, reducing the payback period to 2.5 to 3 years.',
+    'Payback depends on your bill, your roof and how much power you use in the daytime.'],
+  ['Unconfirmed 70% subsidy: comparison',
+    'This represents a substantial increase in support compared to the previous SolaRIS rebate, which was capped at RM 4,000.',
+    'The earlier SolaRIS rebate, up to RM 4,000, has ended.']
+];
+ARTICLE_FIXES.forEach(([name, from, to]) => UPDATES.push({
+  name,
+  sql: `UPDATE main_site_articles
+           SET content = replace(content, $1::text, $2::text), html_content = replace(html_content, $1::text, $2::text),
+               updated_at = CURRENT_TIMESTAMP
+         WHERE position($1::text in content) > 0 OR position($1::text in html_content) > 0`,
+  params: [from, to]
+}));
+
+UPDATES.push({
+  name: 'FAQ: when a home needs the connection check (SEDA guideline, checked 24 December 2026)',
+  sql: `UPDATE main_site_faqs
+           SET answer = replace(answer, $1::text, $2::text), html_answer = replace(html_answer, $1::text, $2::text)
+         WHERE position($1::text in answer) > 0 OR position($1::text in html_answer) > 0`,
+  params: [
+    'on a single-phase supply. Three-phase domestic systems are capped at 15 kWac under ATAP; check the current TNB thresholds for your supply before sizing.',
+    'on a single-phase supply, or above 15 kWac on a three-phase supply.'
+  ]
+});
+
 async function applyContentUpdates() {
   for (const u of UPDATES) {
     try {
