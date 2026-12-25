@@ -11,9 +11,10 @@ const { getTrafficSources, initContactClicks, saveContactClick } = require('./sc
 const { applyContentUpdates } = require('./scripts/contentUpdates');
 const { computeDailyReport, generateMissingReports } = require('./scripts/dailyReport');
 const registerServiceAreas = require('./routes/service-areas');
-const { registerStatePages, listStatePages } = require('./routes/state-pages');
+const { registerStatePages, listStatePages, statePathFor } = require('./routes/state-pages');
 const { registerGuidePages, listGuidePages } = require('./routes/guide-pages');
 const serviceAreas = require('./data/service-areas');
+const { MERGED } = require('./data/merged-guides');
 
 const app = express();
 app.set('trust proxy', true);
@@ -1180,7 +1181,8 @@ app.get('/sitemap.xml', async (req, res) => {
     xml += `    <changefreq>weekly</changefreq>\n`;
     xml += `    <priority>0.8</priority>\n`;
     xml += `  </url>\n`;
-    serviceAreas.states.forEach(st => {
+    // States with their own page (/solar-{state}) are already listed above.
+    serviceAreas.states.filter(st => !statePathFor(st.stateSlug)).forEach(st => {
       xml += `  <url>\n`;
       xml += `    <loc>${baseUrl}/agent/${st.stateSlug}</loc>\n`;
       xml += `    <lastmod>${maxOverallDate.toISOString().split('T')[0]}</lastmod>\n`;
@@ -2026,7 +2028,7 @@ app.get('/llms.txt', async (req, res) => {
     md += `- [All service areas](${baseUrl}/agent): Hub page listing every state.\n`;
     md += `- Full knowledge dump: ${baseUrl}/llms-full.txt\n`;
     serviceAreas.states.forEach(st => {
-      md += `- [${st.stateName}](${baseUrl}/agent/${st.stateSlug}): ${st.townCount} towns.\n`;
+      md += `- [${st.stateName}](${baseUrl}${statePathFor(st.stateSlug) || '/agent/' + st.stateSlug}): ${st.townCount} towns.\n`;
     });
     md += `\n`;
     serviceAreas.states.forEach(st => {
@@ -2500,6 +2502,13 @@ registerGuidePages(app, getBaseUrl);
 // ==========================================
 // 🔗 DYNAMIC ROUTING & CATCH-ALL ROUTE
 // ==========================================
+
+// Merged guides go to the page that has the answer now
+app.get(Object.keys(MERGED).map(slug => '/' + slug), (req, res) => {
+  const query = req.originalUrl.split('?')[1];
+  const target = MERGED[req.path.replace(/^\/|\/$/g, '').toLowerCase()] || '/tips';
+  res.redirect(301, target + (query ? '?' + query : ''));
+});
 
 // Catch-all for slug-based lookups
 app.get('/:slug', async (req, res, next) => {

@@ -120,6 +120,19 @@ const ANSWERS = [
         {
           h: 'Who can join',
           p: ['Any existing TNB customer with a suitable roof, except multi-tenant properties and customers who also run a generator that feeds the supply, such as co-generation. If you are on NEM or SELCO, that arrangement must end first.', 'The application must go through a Registered PV Service Provider. You can\'t send it in yourself.']
+        },
+        {
+          h: 'From application to switch-on',
+          rows: [
+            ['Before you apply', 'A home above 5 kW (single-phase) or 15 kW (three-phase), and a business above 72 kW, needs a TNB check first. The result is valid for one year.'],
+            ['Application fee', 'RM7.50 per kW, paid to SEDA. It is not refunded, even if the application is rejected.'],
+            ['Decision', 'SEDA gives its answer within two months.'],
+            ['Time to build', 'The system must be running within 18 months of approval, or the approval is cancelled.'],
+            ['Contract', 'You sign the Solar ATAP contract with TNB before the start date.'],
+            ['If you sell the house', 'The new owner can apply to continue for the years that are left.']
+          ],
+          links: [['See the size limits and check fees', '/answers/solar-size-limit']],
+          sources: [SRC.sedaGuide.en]
         }
       ],
       qa: [
@@ -147,6 +160,19 @@ const ANSWERS = [
         {
           h: 'Siapa yang boleh menyertai',
           p: ['Mana-mana pelanggan TNB sedia ada yang mempunyai bumbung yang sesuai, kecuali hartanah berbilang penyewa dan pelanggan yang juga penjana elektrik, seperti penjanaan bersama (co-generation). Jika anda di bawah NEM atau SELCO, pengaturan itu perlu ditamatkan dahulu.', 'Permohonan mesti dibuat melalui Registered PV Service Provider. Anda tidak boleh menghantarnya sendiri.']
+        },
+        {
+          h: 'Daripada permohonan hingga sistem beroperasi',
+          rows: [
+            ['Sebelum memohon', 'Rumah melebihi 5 kW (satu fasa) atau 15 kW (tiga fasa), dan perniagaan melebihi 72 kW, memerlukan pemeriksaan TNB dahulu. Keputusannya sah selama satu tahun.'],
+            ['Fi permohonan', 'RM7.50 bagi setiap kW, dibayar kepada SEDA. Fi tidak dikembalikan walaupun permohonan ditolak.'],
+            ['Keputusan', 'SEDA memberi keputusan dalam masa dua bulan.'],
+            ['Tempoh pemasangan', 'Sistem mesti mula beroperasi dalam masa 18 bulan selepas kelulusan. Jika tidak, kelulusan dibatalkan.'],
+            ['Kontrak', 'Anda menandatangani kontrak Solar ATAP dengan TNB sebelum tarikh mula.'],
+            ['Jika rumah dijual', 'Pemilik baharu boleh memohon untuk meneruskan baki tempoh.']
+          ],
+          links: [['Lihat had saiz dan fi pemeriksaan', '/ms/answers/solar-size-limit']],
+          sources: [SRC.sedaGuide.ms]
         }
       ],
       qa: [
@@ -174,6 +200,19 @@ const ANSWERS = [
         {
           h: '谁可以参加',
           p: ['现有 TNB 用户，只要屋顶适合都可以申请，但不包括多租户产业，以及本身也是发电方的用户（例如热电联产）。如果您已参加 NEM 或 SELCO，必须先终止原有安排。', '申请必须通过注册光伏服务商（Registered PV Service Provider）提交，不能自己递交。']
+        },
+        {
+          h: '从申请到启用',
+          rows: [
+            ['申请之前', '住宅超过 5 kW（单相）或 15 kW（三相）、商业超过 72 kW，须先通过 TNB 检查。检查结果有效期一年。'],
+            ['申请费', '每 kW RM7.50，付给 SEDA。即使申请被拒也不退还。'],
+            ['审批', 'SEDA 在两个月内给答复。'],
+            ['安装期限', '批准后 18 个月内必须启用，否则批准会被取消。'],
+            ['合约', '启用日期之前，您要和 TNB 签 Solar ATAP 合约。'],
+            ['如果卖房子', '新屋主可以申请延续剩下的年限。']
+          ],
+          links: [['查看系统上限和检查费', '/zh/answers/solar-size-limit']],
+          sources: [SRC.sedaGuide.zh]
         }
       ],
       qa: [
@@ -730,4 +769,4 @@ const ANSWERS = [
   }
 ];
 
-module.exports = { ANSWERS: ANSWERS.concat(require('./answers-business')) };
+module.exports = { ANSWERS: ANSWERS.concat(require('./answers-business'), require('./answers-more'), require('./answers-care')) };

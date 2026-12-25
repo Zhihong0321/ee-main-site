@@ -4,6 +4,7 @@
 // representative, structured data, and AI-readable alternates.
 // ============================================================
 const serviceAreas = require('../data/service-areas');
+const { statePathFor } = require('./state-pages');
 
 const DEFAULT_AGENT = {
   name: 'our dedicated solar agent',
@@ -90,6 +91,9 @@ const WHY_CHOOSE_US = [
 ];
 
 module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
+  // The state page (/solar-{state}); the plain town list if a state has no page.
+  const stateHome = (stateSlug) => statePathFor(stateSlug) || `/agent/${stateSlug}`;
+
   const agentFor = (record) => record.agent || DEFAULT_AGENT;
 
   function nearbyTowns(record, st, limit) {
@@ -274,7 +278,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
       });
       lines.push('');
     }
-    lines.push(`- State page: ${baseUrl}/agent/${record.stateSlug}`);
+    lines.push(`- Solar in ${record.stateName}, monthly output and rebates: ${baseUrl}${stateHome(record.stateSlug)}`);
     lines.push(`- All service areas: ${baseUrl}/agent`);
     lines.push('');
     lines.push(`Contact: ${agent.name} · ${agent.phone} · ${COMPANY.email} · ${baseUrl}`);
@@ -430,7 +434,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
           state: st.stateName,
           slug: st.stateSlug,
           townCount: st.townCount,
-          url: `${baseUrl}/agent/${st.stateSlug}`
+          url: baseUrl + stateHome(st.stateSlug)
         }))
       });
     } else if (format === 'raw' || format === 'md') {
@@ -449,7 +453,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     }
 
     res.render('agent-index', {
-      states: serviceAreas.states,
+      states: serviceAreas.states.map((st) => ({ ...st, path: stateHome(st.stateSlug) })),
       title: 'Solar PV Service Areas & Sales Contacts in Malaysia - Eternalgy',
       meta_description: 'Find your Eternalgy solar sales contact. We cover every state and town in Malaysia — call the sales contact for a free solar quote.',
       schemaData,
@@ -465,6 +469,13 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     const baseUrl = getBaseUrl(req);
     const st = serviceAreas.states.find((s) => s.stateSlug === state);
     if (!st) return res.status(404).send('Page not found');
+
+    // The state page has the town list too, so visitors go there. ?format=md and ?format=json stay here.
+    const home = statePathFor(state);
+    if (home && !req.query.format) {
+      const query = req.originalUrl.split('?')[1];
+      return res.redirect(301, `${home}${query ? '?' + query : ''}#towns`);
+    }
 
     const schemaData = {
       '@context': 'https://schema.org',
@@ -545,7 +556,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
     if (!record) return res.status(404).send('Page not found');
 
     const townUrl = baseUrl + '/agent/' + state + '/' + town;
-    const stateUrl = baseUrl + '/agent/' + state;
+    const stateUrl = baseUrl + stateHome(state);
     const st = serviceAreas.states.find((s) => s.stateSlug === state) || null;
     const agent = agentFor(record);
     const nearby = nearbyTowns(record, st);
@@ -562,6 +573,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
 
     res.render('agent-town', {
       record,
+      statePath: stateHome(state),
       st,
       agent,
       nearby,

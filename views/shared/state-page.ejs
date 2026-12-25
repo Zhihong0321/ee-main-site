@@ -93,7 +93,10 @@
   <h2 class="h-head"><%= t.areasH %></h2>
   <div class="areas">
     <p><%= c.areas %></p>
-    <% if (townPath) { %><p><a href="<%= townPath %>"><%= t.townList(name) %></a></p><% } %>
+    <% if (townGroups.length) { %><details class="towns"><summary><%= t.townList(name) %></summary><div id="towns"><% townGroups.forEach(function (g) { %>
+      <h3><%= g.district %></h3>
+      <p><% g.towns.forEach(function (x) { %><a href="<%= x.path %>"><%= x.name %></a> <% }); %></p><% }); %>
+    </div></details><% } %>
     <p><a href="<%= homePath %>"><%= t.homeSolar %></a> · <a href="<%= answersPath %>"><%= t.answersNav %></a></p>
     <% if (near.length) { %><p><%= t.alsoIn %> <% near.forEach(function (n, i) { %><%= i ? ' · ' : '' %><a href="<%= n.path %>"><%= n.name %></a><% }); %></p><% } %>
   </div>

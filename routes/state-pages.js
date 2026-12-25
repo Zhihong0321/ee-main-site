@@ -3,6 +3,7 @@
 // Text and figures live in data/state-pages.js. No database needed.
 // ============================================================
 const { STATES, TEXT, OFFICES, PETRA, SEDA } = require('../data/state-pages');
+const serviceAreas = require('../data/service-areas');
 
 const LANGS = ['en', 'ms', 'zh'];
 const PHONE = '+60 11-2100 0099';
@@ -14,6 +15,21 @@ const langsOf = (s) => LANGS.filter((l) => s[l]);
 const nameOf = (s, lang) => (s.name && (s.name[lang] || s.name.en)) || s.slug;
 const cityOf = (s, lang) => (s.city && (s.city[lang] || s.city.en)) || nameOf(s, lang);
 const officeLine = (o) => `${o.street}, ${o.postcode} ${o.town}`;
+
+/** Our town pages in this state, by district: [{ district, towns: [{ name, path }] }]. */
+function townsOf(s) {
+  const st = serviceAreas.states.find((x) => x.stateSlug === s.agent);
+  return ((st && st.districts) || []).filter((d) => (d.towns || []).length).map((d) => ({
+    district: d.district,
+    towns: d.towns.map((t) => ({ name: t.town, path: `/agent/${t.stateSlug}/${t.townSlug}` }))
+  }));
+}
+
+/** Address of the English state page for a service-area state (/agent/{state}), or null if there is none. */
+function statePathFor(agentState) {
+  const s = STATES.find((x) => x.agent && x.agent === agentState);
+  return s ? pagePath(s.slug, 'en') : null;
+}
 
 /** Every state page with its address, for the sitemap, llms.txt and links. */
 function listStatePages() {
@@ -94,7 +110,7 @@ function buildPage(s, lang, baseUrl) {
     bars: kwh.map((v, i) => ({ v: v.toLocaleString('en-US'), h: (v / max).toFixed(3), m: t.months[i] || '', cls: v === max ? 'hi' : v === min ? 'lo' : '' })),
     homePath: `${lang === 'en' ? '' : '/' + lang}/home-solar`,
     answersPath: `${lang === 'en' ? '' : '/' + lang}/answers`,
-    townPath: s.agent ? `/agent/${s.agent}` : null,
+    townGroups: townsOf(s),
     phone: PHONE, wa: WA, petra: PETRA, seda: SEDA
   };
 }
@@ -117,7 +133,9 @@ function toMarkdown(p) {
   out.push(`## ${t.careH}`, t.care.map((r) => `- ${r[0]}: ${r[1]}`).join('\n'));
   out.push(`## ${t.qaH(p.name)}`);
   p.qa.forEach(([q, a]) => out.push(`### ${q}`, a));
-  out.push(`## ${t.areasH}`, c.areas, `## ${t.send}`, `WhatsApp ${p.phone} · sales@eternalgy.me`);
+  out.push(`## ${t.areasH}`, c.areas);
+  p.townGroups.forEach((g) => out.push(`**${g.district}:** ${g.towns.map((x) => `[${x.name}](${p.baseUrl}${x.path})`).join(', ')}`));
+  out.push(`## ${t.send}`, `WhatsApp ${p.phone} · sales@eternalgy.me`);
   if (p.offices.length) out.push(`${t.visit} ${p.offices.join(' · ')}`);
   return out.filter(Boolean).join('\n\n') + '\n';
 }
@@ -150,4 +168,4 @@ function registerStatePages(app, getBaseUrl) {
   app.get('/zh/solar-:state', handler('zh'));
 }
 
-module.exports = { registerStatePages, listStatePages };
+module.exports = { registerStatePages, listStatePages, statePathFor };

@@ -279,7 +279,7 @@ const STATES = [
     }
   },
   {
-    slug: 'kuala-lumpur', iso: 'MY-14', agent: null, offices: [], near: ['selangor', 'negeri-sembilan', 'pahang'],
+    slug: 'kuala-lumpur', iso: 'MY-14', agent: 'federal-territories', offices: [], near: ['selangor', 'negeri-sembilan', 'pahang'],
     name: { en: 'Kuala Lumpur' }, city: { en: 'Kuala Lumpur' },
     m: [107.8, 110.6, 125.7, 114.2, 112.8, 104.0, 106.7, 109.7, 110.8, 113.3, 101.7, 100.8],
     en: {

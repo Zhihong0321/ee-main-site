@@ -105,7 +105,7 @@ async function getTrafficSources(opts) {
   const readerCase = AI_READERS.map(([n, p]) => `WHEN lower(user_agent) LIKE '%${p}%' THEN '${n}'`).join(' ');
   const readerAny = AI_READERS.map(([, p]) => `lower(user_agent) LIKE '%${p}%'`).join(' OR ');
 
-  const [sources, previous, landings, aiReads, contacts] = await Promise.all([
+  const [sources, previous, landings, aiReads, contacts, townPages] = await Promise.all([
     rows('sources', bySource(now), params),
     before ? rows('previous period', bySource(before), params) : null,
     rows('landing pages', `
@@ -124,7 +124,14 @@ async function getTrafficSources(opts) {
       SELECT kind, page, ${sourceSql('entry_referer', 'entry_url')} AS source, COUNT(*)::int AS clicks
       FROM main_site_contact_clicks
       WHERE ${clicksNow} AND visitor_type = 'human'
-      GROUP BY 1, 2, 3 ORDER BY clicks DESC, page LIMIT 25`, params)
+      GROUP BY 1, 2, 3 ORDER BY clicks DESC, page LIMIT 25`, params),
+    // Every town page opened first from outside, not only the busiest 25 (JSON address only).
+    rows('town pages', `
+      SELECT split_part(url, '?', 1) AS page, ${VISIT_SOURCE} AS source, COUNT(*)::int AS visits
+      FROM main_site_visitor_logs
+      WHERE ${now} AND ${HUMAN_PAGE} AND ${FROM_OUTSIDE} AND url LIKE '/agent/%/%'
+        AND ${VISIT_SOURCE} NOT IN ('Direct or unknown', 'Probably bots', 'Our own checks')
+      GROUP BY 1, 2 ORDER BY visits DESC, page LIMIT 1000`, params)
   ]);
 
   const prev = {};
@@ -135,6 +142,7 @@ async function getTrafficSources(opts) {
     landings,
     aiReads,
     contacts,
+    townPages,
     note: 'Browser visits from outside the site. "Direct or unknown" can include bots that hide. Google does not share the words people searched.'
   };
 }

@@ -18,6 +18,22 @@ const SRC = {
     'https://www.mida.gov.my/budget-2027-unlocking-investment-opportunities-in-green-technology-and-global-services/'),
   directory: all({ en: 'SEDA, Registered PV Service Provider directory', ms: 'SEDA, direktori Registered PV Service Provider', zh: 'SEDA，注册光伏服务商名单' },
     'https://www.seda.gov.my/directory/registered-pv-service-provider-directory/'),
+  sedaGuide: all({ en: 'SEDA Malaysia, Solar ATAP guidelines (PDF)', ms: 'SEDA Malaysia, garis panduan Solar ATAP (PDF)', zh: 'SEDA Malaysia，Solar ATAP 指南（PDF）' },
+    'https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf'),
+  sedaFaq: all({ en: 'SEDA Malaysia, Solar ATAP questions', ms: 'SEDA Malaysia, soalan lazim Solar ATAP', zh: 'SEDA Malaysia，Solar ATAP 常见问题' }, 'https://www.seda.gov.my/reportal/?p=3338'),
+  utpDirt: all({ en: 'Universiti Teknologi PETRONAS, dirt on solar panels in Malaysia, 2018', ms: 'Universiti Teknologi PETRONAS, kotoran pada panel solar di Malaysia, 2018', zh: 'Universiti Teknologi PETRONAS，马来西亚太阳能板污垢研究，2018' }, 'https://khub.utp.edu.my/cris/display/n31973'),
+  ieaDirt: all({ en: 'IEA-PVPS, soiling losses', ms: 'IEA-PVPS, kehilangan akibat kotoran', zh: 'IEA-PVPS，污垢造成的损失' }, 'https://iea-pvps.org/key-topics/soiling-losses/'),
+  fade2012: all({ en: 'Jordan and Kurtz, review of panel ageing, 2012', ms: 'Jordan dan Kurtz, semakan penuaan panel, 2012', zh: 'Jordan 与 Kurtz，太阳能板老化综述，2012' }, 'https://www.osti.gov/biblio/1045052'),
+  fade2022: all({ en: 'Jordan and others, 1,700-site study, 2022', ms: 'Jordan dan rakan-rakan, kajian 1,700 tapak, 2022', zh: 'Jordan 等人，1,700 个站点的研究，2022' }, 'https://www.osti.gov/biblio/1864619'),
+  segmentAfa: all({ en: 'Ministry statement on AFA, 24 December 2026 (The Star)', ms: 'Kenyataan kementerian tentang AFA, 24 Disember 2026 (The Star)', zh: '能源部 AFA 声明，2026 年 12 月 24 日（The Star）' },
+    'https://www.thestar.com.my/starpicks/2026/12/24/government-enhances-afa-mechanism-strengthens-protection-for-rakyat-and-industry'),
+  tnb800: all({ en: 'TNB, 800 kWh protection', ms: 'TNB, perlindungan 800 kWj', zh: 'TNB，800 度保护' },
+    'https://www.tnb.com.my/announcements/aras-perlindungan-bil-elektrik-diperluas-kepada-800-kwj-untuk-pelanggan-dom'),
+  afa: all({ en: 'Energy Commission, monthly AFA rate', ms: 'Suruhanjaya Tenaga, kadar AFA bulanan', zh: '能源委员会，每月 AFA 费率' }, 'https://www.st.gov.my/AFA'),
+  jinkoSingle: all({ en: 'JinkoSolar data sheet, 595 to 615 W (PDF)', ms: 'Helaian data JinkoSolar, 595 hingga 615 W (PDF)', zh: 'JinkoSolar 规格书，595 至 615 W（PDF）' },
+    'https://www.jinkosolar.com/uploads/JKM595-615N-78HL4-(V)-F1-EN%20(IEC%202016).pdf'),
+  jinkoDouble: all({ en: 'JinkoSolar data sheet, 590 to 610 W (PDF)', ms: 'Helaian data JinkoSolar, 590 hingga 610 W (PDF)', zh: 'JinkoSolar 规格书，590 至 610 W（PDF）' },
+    'https://www.jinkosolar.com/uploads/61a0507f/JKM590-610N-78HL4-BDV-F1-EN.pdf'),
   atlas: all({ en: 'Global Solar Atlas' }, 'https://globalsolaratlas.info/')
 };
 

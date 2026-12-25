@@ -17,7 +17,7 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 48px;">
       <% states.forEach(function(st) { %>
-        <a href="/agent/<%= st.stateSlug %>" class="reveal" style="display:flex; flex-direction:column; gap:8px; background: var(--panel); border: 1px solid var(--line); padding: 24px; text-decoration: none;">
+        <a href="<%= st.path %>" class="reveal" style="display:flex; flex-direction:column; gap:8px; background: var(--panel); border: 1px solid var(--line); padding: 24px; text-decoration: none;">
           <span class="eyebrow no-tick" style="font-size: 12px; color: var(--accent-deep);"><%= st.townCount %> service areas</span>
           <span style="font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink);"><%= st.stateName %></span>
           <span style="font-size: 14px; color: var(--ink-2);">View towns &nbsp;<span class="arrow">↗</span></span>

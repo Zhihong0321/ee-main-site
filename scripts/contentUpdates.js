@@ -1,4 +1,5 @@
 const db = require('../db');
+const { MERGED, HIDING_A_PRODUCT } = require('../data/merged-guides');
 
 /**
  * Small text corrections to rows that already exist in the live database.
@@ -81,6 +82,28 @@ UPDATES.push({
     'on a single-phase supply. Three-phase domestic systems are capped at 15 kWac under ATAP; check the current TNB thresholds for your supply before sizing.',
     'on a single-phase supply, or above 15 kWac on a three-phase supply.'
   ]
+});
+
+UPDATES.push({
+  name: 'Merged guides leave the lists and the sitemap (their addresses forward, see data/merged-guides.js)',
+  sql: `UPDATE main_site_articles SET published = false, updated_at = CURRENT_TIMESTAMP
+         WHERE slug = ANY($1::text[]) AND published = true`,
+  params: [Object.keys(MERGED)]
+}, {
+  name: 'SAJ HS2 article copy leaves, so the product page at the same address opens',
+  sql: `UPDATE main_site_articles SET published = false, updated_at = CURRENT_TIMESTAMP
+         WHERE slug = $1 AND published = true
+           AND EXISTS (SELECT 1 FROM main_site_products WHERE slug = $1)`,
+  params: [HIDING_A_PRODUCT]
+});
+
+UPDATES.push({
+  name: 'Jinko Tiger Neo 3.0 heat figure is -0.26%/°C (jinkosolar.com and jinkosolar.eu, checked 25 December 2026)',
+  sql: `UPDATE main_site_faqs
+           SET answer = replace(answer, $1, $2), html_answer = replace(html_answer, $1, $2)
+         WHERE position('Tiger Neo 3.0' in question) > 0
+           AND (position($1 in answer) > 0 OR position($1 in html_answer) > 0)`,
+  params: ['-0.29%/°C', '-0.26%/°C']
 });
 
 async function applyContentUpdates() {

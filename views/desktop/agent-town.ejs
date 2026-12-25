@@ -6,7 +6,7 @@
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 6px;">
       <a href="/" style="color: var(--accent-deep);">Home</a><span>/</span>
       <a href="/agent" style="color: var(--accent-deep);">Service Areas</a><span>/</span>
-      <a href="/agent/<%= record.stateSlug %>" style="color: var(--accent-deep);"><%= record.stateName %></a><span>/</span>
+      <a href="<%= statePath %>" style="color: var(--accent-deep);"><%= record.stateName %></a><span>/</span>
       <span><%= record.town %></span>
     </nav>
 
@@ -20,7 +20,7 @@
           <span class="mark"><%= record.town %> 太阳能</span>
         </p>
       </div>
-      <p class="sec-head__r lede geo-lede"><%= coverage %></p>
+      <p class="sec-head__r lede geo-lede"><%= coverage %> <a href="<%= statePath %>" style="color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px;">Solar in <%= record.stateName %>: monthly output and rebates</a></p>
     </div>
   </div>
 </section>
