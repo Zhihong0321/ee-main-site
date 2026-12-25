@@ -1,5 +1,5 @@
 const db = require('../db');
-const { MERGED, HIDING_A_PRODUCT } = require('../data/merged-guides');
+const { MERGED } = require('../data/merged-guides');
 
 /**
  * Small text corrections to rows that already exist in the live database.
@@ -89,12 +89,6 @@ UPDATES.push({
   sql: `UPDATE main_site_articles SET published = false, updated_at = CURRENT_TIMESTAMP
          WHERE slug = ANY($1::text[]) AND published = true`,
   params: [Object.keys(MERGED)]
-}, {
-  name: 'SAJ HS2 article copy leaves, so the product page at the same address opens',
-  sql: `UPDATE main_site_articles SET published = false, updated_at = CURRENT_TIMESTAMP
-         WHERE slug = $1 AND published = true
-           AND EXISTS (SELECT 1 FROM main_site_products WHERE slug = $1)`,
-  params: [HIDING_A_PRODUCT]
 });
 
 UPDATES.push({

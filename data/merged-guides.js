@@ -7,10 +7,8 @@ const MERGED = {
   // Word-for-word copies.
   'jinko-solar-tiger-neo-30-technical-assessment-for-malaysias-tropical-climate': '/jinko-solar-tiger-neo-malaysia-suitability',
   'how-jinko-tiger-neo-30-topcon-modules-maximize-solar-yield-in-malaysia': '/jinko-tiger-neo-3-0-topcon-efficiency-guide',
-  'saj-electric-inverters-and-battery-storage-global-technology-and-market-assessment': '/saj-inverter-brand-global-market-research'
+  'saj-electric-inverters-and-battery-storage-global-technology-and-market-assessment': '/saj-inverter-brand-global-market-research',
+  'saj-hs2-all-in-one-residential-energy-storage-system': '/product-spotlight-saj-hs2-all-in-one-smart-energy-storage-system-ess-for-malaysian-homes'
 };
 
-// An article with the same address as a product hid the product page. Without the article, the product page opens.
-const HIDING_A_PRODUCT = 'saj-hs2-all-in-one-residential-energy-storage-system';
-
-module.exports = { MERGED, HIDING_A_PRODUCT };
+module.exports = { MERGED };
