@@ -3,7 +3,7 @@ const { SRC } = require('./guide-sources');
 
 module.exports = [
   {
-    slug: 'atap-or-selco', related: ['gita-solar-2027', 'what-is-solar-atap', 'solar-size-limit', 'check-solar-company'],
+    slug: 'atap-or-selco', related: ['maximum-demand', 'factory-solar-savings', 'gita-solar-2027', 'solar-size-limit'],
     en: {
       title: 'Solar ATAP or SELCO: Which Is Right for My Factory? | Eternalgy',
       desc: 'Open seven days and using all your solar? SELCO is simpler. Closed at weekends? Solar ATAP gives credit for exports, up to 1 MW. The rules compared.',

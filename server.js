@@ -1172,7 +1172,7 @@ app.get('/sitemap.xml', async (req, res) => {
       xml += `    <loc>${baseUrl}${p.path}</loc>\n`;
       xml += `    <lastmod>${p.lastmod}</lastmod>\n`;
       xml += `    <changefreq>weekly</changefreq>\n`;
-      xml += `    <priority>${p.kind === 'home' ? '0.9' : '0.8'}</priority>\n`;
+      xml += `    <priority>${p.kind === 'home' || p.kind === 'business' ? '0.9' : '0.8'}</priority>\n`;
       xml += `  </url>\n`;
     });
 

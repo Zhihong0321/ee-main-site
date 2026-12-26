@@ -11,6 +11,7 @@
         <div class="panel">
           <a href="/">Eternalgy</a>
           <a href="<%= homePath %>"><%= u.homeNav %></a>
+          <a href="<%= businessPath %>"><%= businessNav %></a>
           <a href="<%= answersPath %>"><%= u.indexH1 %></a>
           <a href="/about-solar-pv-epc-company">Company and EPC services</a>
           <a href="/#projects">Projects</a>
@@ -24,7 +25,7 @@
     <h1<% if (kind === 'answer') { %> class="q"<% } %>><%= c.h1 %></h1>
     <div>
       <p class="ans"><%= c.answer %></p>
-      <div class="acts"><a class="btn btn--light" href="<%= wa %>"><%= t.send %></a><% if (kind === 'answer') { %><a class="tlink" href="<%= answersPath %>"><%= u.all %></a><% } else if (kind === 'home') { %><a class="tlink" href="#states"><%= u.statesH %></a><% } %></div>
+      <div class="acts"><a class="btn btn--light" href="<%= wa %>"><%= t.send %></a><% if (kind === 'answer') { %><a class="tlink" href="<%= answersPath %>"><%= u.all %></a><% } else if (kind === 'home' || kind === 'business') { %><a class="tlink" href="#states"><%= u.statesH %></a><% } %></div>
     </div>
   </div>
 </header>
@@ -56,6 +57,12 @@
   <div class="nums num"><div class="was"><span><%= t.before %></span><b>RM504.67</b></div><div><span><%= t.after %></span><b>RM143.09</b></div></div>
   <p class="src"><%= t.billNote %></p>
 </div></section>
+<% } %>
+
+<% if (kind === 'business') { %>
+<section class="wrap sec">
+  <div class="jobs one wide"><figure><img src="/images/b2b/real/industrial-kota-tinggi.webp" alt="<%= c.photo %>" loading="lazy"><figcaption><%= c.photo %></figcaption></figure></div>
+</section>
 <% } %>
 
 <% if (kind === 'home') { %>

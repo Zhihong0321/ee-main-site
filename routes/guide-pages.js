@@ -6,6 +6,7 @@ const { HOME } = require('../data/home-solar');
 const { ANSWERS } = require('../data/answers');
 const { UI, CHECKED } = require('../data/guide-text');
 const { TEXT, STATES } = require('../data/state-pages');
+const business = require('../data/business');
 
 const LANGS = ['en', 'ms', 'zh'];
 const PHONE = '+60 11-2100 0099';
@@ -15,8 +16,8 @@ const prefix = (lang) => (lang === 'en' ? '' : '/' + lang);
 // Every guide page: the home page, the list of answers, then each answer.
 const INDEX = { path: '/answers', kind: 'index' };
 LANGS.forEach((l) => { INDEX[l] = { title: UI[l].indexTitle, desc: UI[l].indexDesc, h1: UI[l].indexH1, answer: UI[l].indexAnswer, sections: [] }; });
-const PAGES = [{ ...HOME, path: '/home-solar', kind: 'home' }, INDEX]
-  .concat(ANSWERS.map((a) => ({ ...a, path: `/answers/${a.slug}`, kind: 'answer' })));
+const PAGES = [{ ...HOME, path: '/home-solar', kind: 'home' }, INDEX, business.BUSINESS]
+  .concat(ANSWERS.concat(business.ANSWERS).map((a) => ({ ...a, path: `/answers/${a.slug}`, kind: 'answer' })));
 
 const langsOf = (p) => LANGS.filter((l) => p[l]);
 const pathOf = (p, lang) => prefix(lang) + p.path;
@@ -36,7 +37,7 @@ function buildPage(p, lang, baseUrl) {
   const c = p[lang];
   const url = baseUrl + pathOf(p, lang);
   const answers = PAGES.filter((x) => x.kind === 'answer');
-  const picked = p.kind === 'answer'
+  const picked = p.related
     ? (p.related || []).map((s) => answers.find((x) => x.slug === s)).filter(Boolean)
     : answers;
   const questions = (p.kind === 'answer' ? [[c.h1, c.answer]] : []).concat(c.qa || []);
@@ -72,7 +73,8 @@ function buildPage(p, lang, baseUrl) {
     preloadHero: false, extraCss: '/css/state-page.css',
     schemaData: { '@context': 'https://schema.org', '@graph': graph },
     t, u, c, kind: p.kind, checked: u.checked(p.checked || CHECKED),
-    homePath: pathOf(PAGES[0], lang), answersPath: pathOf(INDEX, lang),
+    homePath: pathOf(PAGES[0], lang), businessPath: pathOf(business.BUSINESS, lang),
+    businessNav: business.BUSINESS[lang].h1, answersPath: pathOf(INDEX, lang),
     questions: picked.map((x) => linkTo(x, lang)),
     states: p.kind === 'answer' ? [] : STATES.map((s) => ({
       path: `${prefix(s[lang] ? lang : 'en')}/solar-${s.slug}`, name: s.name[lang] || s.name.en
