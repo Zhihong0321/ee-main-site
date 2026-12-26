@@ -1,5 +1,7 @@
 const db = require('../db');
+const { marked } = require('marked');
 const { MERGED } = require('../data/merged-guides');
+const { GUIDE_REWRITES } = require('../data/guide-rewrites');
 
 /**
  * Small text corrections to rows that already exist in the live database.
@@ -98,6 +100,41 @@ UPDATES.push({
          WHERE position('Tiger Neo 3.0' in question) > 0
            AND (position($1 in answer) > 0 OR position($1 in html_answer) > 0)`,
   params: ['-0.29%/°C', '-0.26%/°C']
+});
+
+GUIDE_REWRITES.forEach((g) => UPDATES.push({
+  name: `Guide rewritten from the maker's own pages: ${g.slug}`,
+  sql: `UPDATE main_site_articles
+           SET title = $2, summary = $3, meta_description = $4, tags = $5, content = $6, html_content = $7,
+               author = 'Eternalgy', updated_at = CURRENT_TIMESTAMP
+         WHERE slug = $1 AND position($8::text in content) > 0`,
+  params: [g.slug, g.title, g.summary, g.meta, g.tags, g.content, marked.parse(g.content), g.had]
+}));
+
+UPDATES.push({
+  name: 'SAJ HS2 product figures (asia.saj-electric.com and SAJ warranty paper, checked 26 December 2026)',
+  sql: `UPDATE main_site_products
+           SET specifications = $2, updated_at = CURRENT_TIMESTAMP
+         WHERE slug = $1 AND specifications::text LIKE '%5kW - 20kW%'`,
+  params: ['saj-hs2-smart-energy-storage-system', JSON.stringify({
+    capacity_kwh: 'Up to 25.0 kWh',
+    inverter_power_kw: '3 kW - 10 kW',
+    ups_transfer_time: '≤ 10ms',
+    max_solar_input_current: '16 A',
+    ingress_protection: 'IP65',
+    management_software: 'elekeeper App'
+  })]
+});
+
+UPDATES.push({
+  name: 'FAQ: SAJ HS3 warranty (SAJ global battery warranty paper, checked 26 December 2026)',
+  sql: `UPDATE main_site_faqs
+           SET answer = replace(answer, $1::text, $2::text), html_answer = replace(html_answer, $1::text, $2::text)
+         WHERE position($1::text in answer) > 0 OR position($1::text in html_answer) > 0`,
+  params: [
+    'While SAJ offers a standard 10-year warranty, it is limited by a strict throughput energy cap (e.g. 15 MWh for a 5 kWh pack). Systems running aggressive energy arbitrage or virtual power plant (VPP) cycles may exhaust these limits prematurely (under 8.4 years).',
+    "SAJ's global battery warranty paper lists the B1, BU2, B2, AS1, AS2 and HS2 series, but not the HS3, so ask for the HS3 warranty in writing before you buy. For the listed series, the 10-year capacity cover ends early once 3.06 MWh has passed through for each kWh of usable size. (Checked 26 December 2026.)"
+  ]
 });
 
 async function applyContentUpdates() {

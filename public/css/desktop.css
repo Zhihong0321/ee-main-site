@@ -511,6 +511,7 @@ h1, h2, h3 {
 .article-body li {
   margin-bottom: 0.5rem;
 }
+.article-body a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .article-body table {
   width: 100%;
   border-collapse: collapse;

@@ -15,6 +15,8 @@ const { registerStatePages, listStatePages, statePathFor } = require('./routes/s
 const { registerGuidePages, listGuidePages } = require('./routes/guide-pages');
 const serviceAreas = require('./data/service-areas');
 const { MERGED } = require('./data/merged-guides');
+const { isIndexedTown } = require('./data/indexed-towns');
+const { QUIET_NEWS } = require('./data/quiet-news');
 
 const app = express();
 app.set('trust proxy', true);
@@ -1065,7 +1067,7 @@ Sitemap: ${baseUrl}/sitemap-news.xml
 app.get('/sitemap.xml', async (req, res) => {
   const baseUrl = getBaseUrl(req);
   try {
-    const articlesPromise = db.pool.query("SELECT category, slug, updated_at FROM main_site_articles WHERE published = true");
+    const articlesPromise = db.pool.query("SELECT category, slug, updated_at FROM main_site_articles WHERE published = true AND noindex IS NOT TRUE");
     const productsPromise = db.pool.query("SELECT slug, updated_at FROM main_site_products");
     const projectsPromise = db.pool.query("SELECT slug, updated_at FROM main_site_projects");
     const faqsPromise = db.pool.query("SELECT updated_at FROM main_site_faqs");
@@ -1074,7 +1076,7 @@ app.get('/sitemap.xml', async (req, res) => {
       articlesPromise, productsPromise, projectsPromise, faqsPromise
     ]);
 
-    const articles = articlesRes.rows;
+    const articles = articlesRes.rows.filter(a => !QUIET_NEWS.has(a.slug));
     const products = productsRes.rows;
     const projects = projectsRes.rows;
     const faqs = faqsRes.rows;
@@ -1191,8 +1193,8 @@ app.get('/sitemap.xml', async (req, res) => {
       xml += `  </url>\n`;
     });
 
-    // Add every service-area town page
-    serviceAreas.towns.forEach(t => {
+    // Town pages that people find in search. The others are open but not listed (data/indexed-towns.js).
+    serviceAreas.towns.filter(t => isIndexedTown(t.stateSlug, t.townSlug)).forEach(t => {
       xml += `  <url>\n`;
       xml += `    <loc>${baseUrl}/agent/${t.stateSlug}/${t.townSlug}</loc>\n`;
       xml += `    <lastmod>${maxOverallDate.toISOString().split('T')[0]}</lastmod>\n`;
@@ -2191,15 +2193,16 @@ app.get('/sitemap-news.xml', async (req, res) => {
          FROM main_site_articles 
          WHERE category = 'news' AND published = true 
          ORDER BY COALESCE(published_at, created_at) DESC 
-         LIMIT 3`
+         LIMIT 50`
       );
+      newsRes.rows = newsRes.rows.filter(art => !QUIET_NEWS.has(art.slug)).slice(0, 3);
     }
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
     xml += `        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n`;
 
-    newsRes.rows.forEach(art => {
+    newsRes.rows.filter(art => !QUIET_NEWS.has(art.slug)).forEach(art => {
       const pubDate = new Date(art.published_at || art.created_at).toISOString();
       xml += `  <url>\n`;
       xml += `    <loc>${baseUrl}/${art.slug}</loc>\n`;
@@ -2553,7 +2556,7 @@ app.get('/:slug', async (req, res, next) => {
         tags: article.tags, 
         schemaData, 
         currentTab,
-        noindex: article.noindex,
+        noindex: article.noindex || QUIET_NEWS.has(article.slug),
         ogType: 'article',
         ogImage: baseUrl + '/logo.png'
       });

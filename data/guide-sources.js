@@ -34,6 +34,8 @@ const SRC = {
     'https://www.jinkosolar.com/uploads/JKM595-615N-78HL4-(V)-F1-EN%20(IEC%202016).pdf'),
   jinkoDouble: all({ en: 'JinkoSolar data sheet, 590 to 610 W (PDF)', ms: 'Helaian data JinkoSolar, 590 hingga 610 W (PDF)', zh: 'JinkoSolar 规格书，590 至 610 W（PDF）' },
     'https://www.jinkosolar.com/uploads/61a0507f/JKM590-610N-78HL4-BDV-F1-EN.pdf'),
+  strataRules: all({ en: 'Strata Management Regulations 2015, Third Schedule (PDF, copy from Kuala Lumpur City Hall)', ms: 'Peraturan Pengurusan Strata 2015, Jadual Ketiga (PDF, salinan DBKL)', zh: '2015 年分层管理条例，第三附表（PDF，吉隆坡市政局副本）' },
+    'https://www.dbkl.gov.my/files/senarai-perundangan/subsidiari/2-peraturan-107.pdf'),
   atlas: all({ en: 'Global Solar Atlas' }, 'https://globalsolaratlas.info/')
 };
 

@@ -311,6 +311,7 @@ h1,h2,h3 { font-family:var(--font-display); font-weight:500; letter-spacing:-0.0
 .article-body li {
   margin-bottom: 0.35rem;
 }
+.article-body a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .article-body table {
   display: block;
   width: 100%;
@@ -327,14 +328,11 @@ h1,h2,h3 { font-family:var(--font-display); font-weight:500; letter-spacing:-0.0
   font-size: 0.85rem;
   text-align: left;
   border-bottom: 1px solid var(--line);
-  white-space: nowrap;
+  min-width: 5.5rem;
 }
 .article-body th {
   background: var(--panel-2);
   color: var(--ink);
-}
-.article-body td {
-  white-space: nowrap;
 }
 .article-body blockquote {
   border-left: 4px solid var(--accent-deep);

@@ -5,6 +5,7 @@
 // ============================================================
 const serviceAreas = require('../data/service-areas');
 const { statePathFor } = require('./state-pages');
+const { isIndexedTown } = require('../data/indexed-towns');
 
 const DEFAULT_AGENT = {
   name: 'our dedicated solar agent',
@@ -573,6 +574,7 @@ module.exports = function registerServiceAreaRoutes(app, getBaseUrl) {
 
     res.render('agent-town', {
       record,
+      noindex: !isIndexedTown(record.stateSlug, record.townSlug),
       statePath: stateHome(state),
       st,
       agent,

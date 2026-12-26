@@ -95,7 +95,7 @@ module.exports = [
     }
   },
   {
-    slug: 'solar-strata-condo', checked: CHECKED, related: ['what-is-solar-atap', 'solar-size-limit', 'check-solar-company', 'solar-roof-leak'],
+    slug: 'solar-strata-condo', checked: '2026-12-26', related: ['what-is-solar-atap', 'solar-size-limit', 'check-solar-company', 'solar-roof-leak'],
     en: {
       title: 'Can I Install Solar on a Condo or Strata Home? | Eternalgy',
       desc: 'Condo and apartment owners usually can\'t, because the roof is shared. Strata landed homes sometimes can. What to check first, and who has to agree.',
@@ -120,6 +120,16 @@ module.exports = [
             ['Your strata plan', 'It shows whether the roof belongs to your unit or to everyone.'],
             ['Your management body', 'Ask the JMB or MC for its rules on roof work, and get the consent in writing before you pay a deposit.']
           ]
+        },
+        {
+          h: 'What the strata by-laws say',
+          rows: [
+            ['Changing how the outside looks', 'You need written approval from the management first (by-law 11).'],
+            ['Fixing something outside your unit', 'You need written approval first if it changes how the building looks or goes onto shared property. Balconies and terraces count (by-law 29).'],
+            ['Using shared property for yourself', 'The management may allow it for a set time, through a written agreement with you (by-law 4).']
+          ],
+          note: 'These are the standard by-laws in the 2015 strata regulations. They do not mention solar by name. Your building can add its own by-laws, so ask for a copy.',
+          sources: [SRC.strataRules.en]
         },
         {
           h: 'Solar for the shared areas',
@@ -154,6 +164,16 @@ module.exports = [
           ]
         },
         {
+          h: 'Apa kata undang-undang kecil strata',
+          rows: [
+            ['Mengubah rupa luaran', 'Anda perlukan kelulusan bertulis daripada pihak pengurusan terlebih dahulu (undang-undang kecil 11).'],
+            ['Memasang sesuatu di luar unit', 'Kelulusan bertulis diperlukan terlebih dahulu jika ia mengubah rupa bangunan atau memasuki kawasan harta bersama. Ini termasuk balkoni dan teres (undang-undang kecil 29).'],
+            ['Menggunakan harta bersama untuk kegunaan sendiri', 'Pihak pengurusan boleh membenarkannya untuk tempoh tertentu, melalui perjanjian bertulis dengan anda (undang-undang kecil 4).']
+          ],
+          note: 'Ini undang-undang kecil standard dalam peraturan strata 2015. Solar tidak disebut secara khusus. Bangunan anda boleh menambah undang-undang kecil sendiri, jadi minta satu salinan.',
+          sources: [SRC.strataRules.ms]
+        },
+        {
           h: 'Solar untuk kawasan bersama',
           p: ['Badan pengurusan boleh bertanya tentang solar untuk lif, lampu dan pam, menggunakan akaun TNB bangunan itu sendiri. Kelayakan akaun tersebut perlu disemak kes demi kes.']
         }
@@ -184,6 +204,16 @@ module.exports = [
             ['分层图则', '上面会显示屋顶属于您的单位，还是大家共有。'],
             ['管理机构', '向 JMB 或 MC 询问屋顶工程的规定，付订金之前先拿到书面同意。']
           ]
+        },
+        {
+          h: '分层附则怎么说',
+          rows: [
+            ['改变外观', '必须先取得管理机构的书面批准（附则第 11 条）。'],
+            ['在单位外面安装东西', '如果会改变建筑外观，或占用共有产业，必须先取得书面批准。阳台和露台也算在内（附则第 29 条）。'],
+            ['私人使用共有产业', '管理机构可以和您签书面协议，让您在指定期限内使用（附则第 4 条）。']
+          ],
+          note: '以上是 2015 年分层管理条例里的标准附则，没有特别提到太阳能。您的大楼可以另外增加附则，请向管理机构索取一份。',
+          sources: [SRC.strataRules.zh]
         },
         {
           h: '共用设施的太阳能',
